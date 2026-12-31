@@ -279,6 +279,56 @@ class TestMidnightSuite(MidnightSuiteTestBase):
         finally:
             ctx.close()
 
+    def test_jackpot_and_champagne_pop(self):
+        ctx, page, errors = self.new_mobile_page(reduced_motion=True)
+        try:
+            page.goto(self.base_url, wait_until="domcontentloaded")
+            page.evaluate("window.__SUITE__.go('jackpot');")
+            self.assertTrue(page.locator("#s-jackpot").is_visible())
+            self.assertFalse(
+                page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            )
+
+            # 1. Rapid triple click during active spin registers only 1 spin (Review Focus #4)
+            spin_btn = page.locator("#spinBtn")
+            spin_btn.click()
+            page.evaluate("document.getElementById('spinBtn').click(); document.getElementById('spinBtn').click();")
+            page.wait_for_timeout(450)
+            self.assertEqual(page.evaluate("window.__SUITE__.state().spins"), 1)
+            self.assertTrue(len(page.locator("#spinReview").inner_text().strip()) > 0)
+            self.assertTrue(page.locator("#toMidnightBtn").is_hidden())
+
+            # 2. Spins 2 and 3 hit Triple Gold Jackpot and unlock Midnight
+            spin_btn.click()
+            page.wait_for_timeout(450)
+            self.assertEqual(page.evaluate("window.__SUITE__.state().spins"), 2)
+
+            spin_btn.click()
+            page.wait_for_timeout(450)
+            st = page.evaluate("window.__SUITE__.state()")
+            self.assertEqual(st["spins"], 3)
+            self.assertTrue(st["jackpotHit"])
+            reels_txt = page.locator("#reelFrame").inner_text()
+            self.assertIn("Special Night", reels_txt)
+            self.assertIn("Season 2", reels_txt)
+            self.assertIn("Stay Till Sunrise", reels_txt)
+            self.assertTrue(page.locator("#toMidnightBtn").is_visible())
+
+            # 3. Enter Midnight Countdown (23:59:59)
+            page.locator("#toMidnightBtn").click()
+            self.assertTrue(page.locator("#s-countdown").is_visible())
+            self.assertIn("23:59:59", page.locator("#clockReadout").inner_text())
+
+            # 4. Trigger champagne cork pop (double-click guarded) -> lands in Suite 2027
+            page.locator("#corkFallbackBtn").click()
+            page.evaluate("document.getElementById('corkFallbackBtn').click();")
+            self.assertTrue(page.evaluate("window.__SUITE__.state().corkPopped"))
+            page.locator("#s-suite").wait_for(state="visible", timeout=4000)
+            self.assertTrue(page.locator("#s-suite").is_visible())
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+
 
 if __name__ == "__main__":
     unittest.main()

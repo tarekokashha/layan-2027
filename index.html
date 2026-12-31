@@ -824,6 +824,242 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
   transition:left .2s ease, top .2s ease;
 }
 
+/* Room 3: 3-Reel Midnight Jackpot */
+.slot-shell{
+  background:var(--night);
+  border:2px solid var(--ink);
+  border-radius:12px;
+  padding:14px 12px 16px;
+  display:grid;
+  gap:12px;
+  box-shadow:4px 4px 0 var(--gold);
+  transition:box-shadow .25s;
+}
+.slot-shell.jackpot{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-soft), 5px 5px 0 var(--ink);
+}
+.slot-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+}
+.reel-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:8px;
+}
+.reel-col{
+  display:grid;
+  gap:5px;
+  min-width:0;
+}
+.reel-lbl{
+  font-family:var(--font-mono);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(246,228,188,.72);
+  text-align:center;
+}
+.reel-window{
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--gold);
+  border-radius:8px;
+  min-height:84px;
+  padding:8px 6px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:14.5px;
+  line-height:1.22;
+  position:relative;
+  overflow:hidden;
+  box-shadow:inset 0 8px 10px -8px rgba(27,18,21,.28), inset 0 -8px 10px -8px rgba(27,18,21,.28);
+}
+.reel-window.spinning{
+  background:var(--gold-pale);
+  color:var(--gold-deep);
+}
+.reel-window.gold-hit{
+  background:var(--gold-soft);
+  border-color:var(--amber);
+  color:var(--ink);
+}
+.spin-review{
+  background:var(--card-warm);
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  padding:12px 14px;
+  min-height:66px;
+  display:grid;
+  gap:4px;
+}
+.spin-review.hit{
+  background:var(--gold-pale);
+  border-color:var(--gold);
+}
+
+/* Room 4: 23:59 Champagne Cork Pop */
+.clock-panel{
+  display:grid;
+  justify-items:center;
+  gap:6px;
+  padding:16px 14px;
+  border:1px solid rgba(200,150,62,.35);
+  border-radius:10px;
+  background:rgba(19,14,18,.75);
+}
+.clock-digits{
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:clamp(34px, 10vw, 48px);
+  letter-spacing:.08em;
+  color:var(--amber);
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.cork-stage{
+  position:relative;
+  display:grid;
+  justify-items:center;
+  gap:14px;
+  padding:18px 12px 12px;
+}
+.bottle-wrap{
+  position:relative;
+  width:180px;
+  height:210px;
+  display:grid;
+  place-items:center;
+}
+.bottle-wrap.tremble{animation:tremble .14s infinite}
+@keyframes tremble{
+  0%,100%{transform:translate(0,0)}
+  25%{transform:translate(-2px,1px)}
+  50%{transform:translate(2px,-1px)}
+  75%{transform:translate(-1px,-1px)}
+}
+.cork-btn{
+  position:absolute;
+  top:6px;
+  left:50%;
+  transform:translateX(-50%);
+  width:74px;
+  height:74px;
+  border-radius:14px;
+  border:0;
+  background:transparent;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  padding:0;
+  display:grid;
+  place-items:center;
+  z-index:3;
+  transition:transform .12s ease;
+}
+.cork-btn:active{cursor:grabbing}
+.pressure-track{
+  width:100%;
+  max-width:260px;
+  height:12px;
+  border:1.5px solid var(--gold);
+  border-radius:999px;
+  background:rgba(255,253,248,.08);
+  overflow:hidden;
+}
+.pressure-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--gold), var(--amber), var(--blush));
+  transition:width .1s linear;
+}
+.cork-hint{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  text-align:center;
+}
+
+/* Full-screen FX & 2027 burst */
+.night-curtain{
+  position:fixed;
+  inset:0;
+  z-index:52;
+  background:var(--night);
+  opacity:0;
+  pointer-events:none;
+}
+.night-curtain.show{animation:curtainFade 4.8s ease both}
+@keyframes curtainFade{
+  0%{opacity:0}
+  10%{opacity:.95}
+  76%{opacity:.95}
+  100%{opacity:0}
+}
+.fx-canvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:56;
+}
+.year-burst{
+  position:fixed;
+  inset:0;
+  z-index:58;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  padding:20px;
+  text-align:center;
+}
+.year-burst-inner{
+  display:grid;
+  gap:8px;
+  animation:yearPop 2.8s cubic-bezier(.2,.9,.2,1) both;
+}
+.year-num{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(76px, 24vw, 138px);
+  line-height:.95;
+  letter-spacing:-0.02em;
+  color:var(--amber);
+  text-shadow:0 6px 0 var(--crimson);
+}
+.year-sub{
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--on-night);
+}
+@keyframes yearPop{
+  0%{transform:scale(.4);opacity:0}
+  18%{transform:scale(1.06);opacity:1}
+  30%{transform:scale(1)}
+  82%{opacity:1}
+  100%{transform:scale(1.04);opacity:0}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -1060,17 +1296,112 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
     </div>
   </section>
 
-  <!-- ROOM 3: THE MIDNIGHT JACKPOT (Task 4) -->
-  <section class="folio" id="s-jackpot" hidden></section>
+  <!-- ROOM 3: THE MIDNIGHT JACKPOT -->
+  <section class="folio" id="s-jackpot" hidden aria-labelledby="jackpotHeading">
+    <div class="folio-head">
+      <span>Concierge Night Planner</span>
+      <span id="spinCount">Spin 0 of 3</span>
+    </div>
+    <div class="folio-body">
+      <div>
+        <p class="eyebrow">Step 04 · 2027 First-Plans Slot Machine</p>
+        <h2 id="jackpotHeading" style="margin-top:4px">Spin to lock in our first 2027 plans.</h2>
+        <p class="fine" style="margin-top:6px">Three spins unlock the Midnight countdown door. Let fate (and mildly rigged engineering) decide what we're doing first.</p>
+      </div>
 
-  <!-- ROOM 4: 23:59 CHAMPAGNE POP (Task 4) -->
-  <section class="folio night-folio" id="s-countdown" hidden></section>
+      <div class="slot-shell" id="slotShell">
+        <div class="slot-top">
+          <span>Hôtel Minuit · Reel 2027</span>
+          <span id="slotBadge">Ready</span>
+        </div>
+        <div class="reel-grid" id="reelFrame">
+          <div class="reel-col">
+            <span class="reel-lbl">Act I</span>
+            <div class="reel-window" id="reel0">Sunrise Hike</div>
+          </div>
+          <div class="reel-col">
+            <span class="reel-lbl">The Twist</span>
+            <div class="reel-window" id="reel1">Zero Phones</div>
+          </div>
+          <div class="reel-col">
+            <span class="reel-lbl">Aftermath</span>
+            <div class="reel-window" id="reel2">Midnight Rooftop</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spin-review" id="spinReviewBox" aria-live="polite">
+        <p class="eyebrow" style="color:var(--gold-deep)">Concierge Verdict</p>
+        <p id="spinReview">Pull the lever, Lily. Three spins to unlock 23:59.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn gold" id="spinBtn">Pull for 2027</button>
+        <button type="button" class="btn" id="toMidnightBtn" hidden>Head to Midnight (23:59) &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOM 4: 23:59 CHAMPAGNE POP -->
+  <section class="folio night-folio" id="s-countdown" hidden aria-labelledby="countdownHeading">
+    <div class="folio-head">
+      <span>Dec 31, 2026 &rarr; Jan 1, 2027</span>
+      <span>Midnight Door</span>
+    </div>
+    <div class="folio-body">
+      <div class="clock-panel">
+        <span class="eyebrow">Holding at the last second of 2026</span>
+        <div class="clock-digits" id="clockReadout">23:59:59</div>
+        <p class="fine">Waiting on you, Lily.</p>
+      </div>
+
+      <div style="text-align:center">
+        <h2 id="countdownHeading">Pop the cork to launch 2027.</h2>
+        <p class="fine" style="margin-top:6px">Drag the gold cork straight up (or tap it 3 times / press the button below) to ring in Suite 2027.</p>
+      </div>
+
+      <div class="cork-stage">
+        <div class="bottle-wrap" id="bottleWrap">
+          <button type="button" class="cork-btn" id="corkHandle" aria-label="Drag up or tap cork to pop champagne">
+            <svg width="64" height="68" viewBox="0 0 64 68" fill="none" aria-hidden="true">
+              <rect x="16" y="8" width="32" height="24" rx="10" fill="#e5be6a" stroke="#fffdf8" stroke-width="2"/>
+              <path d="M21 32h22l4 26H17l4-26z" fill="#c8963e" stroke="#fffdf8" stroke-width="2"/>
+              <path d="M19 20h26M22 42h20" stroke="#1b1215" stroke-width="1.6" stroke-dasharray="3 3"/>
+              <path d="M32 2l-5 5h10l-5-5z" fill="#f2c15a"/>
+            </svg>
+          </button>
+          <svg width="150" height="170" viewBox="0 0 150 170" fill="none" style="margin-top:42px" aria-hidden="true">
+            <path d="M53 18h44v26c0 16 25 28 28 60l4 56H21l4-56c3-32 28-44 28-60V18z" fill="#18382c" stroke="#c8963e" stroke-width="2.2"/>
+            <rect x="49" y="12" width="52" height="14" rx="4" fill="#c8963e"/>
+            <path d="M53 26h44v18H53V26z" fill="#a81d34"/>
+            <rect x="36" y="92" width="78" height="48" rx="6" fill="#fffdf8" stroke="#c8963e" stroke-width="1.8"/>
+            <text x="75" y="112" text-anchor="middle" fill="#1b1215" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="13">MINUIT</text>
+            <text x="75" y="128" text-anchor="middle" fill="#9a6c1e" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11">2027</text>
+          </svg>
+        </div>
+
+        <div class="pressure-track" aria-hidden="true">
+          <div class="pressure-fill" id="pressureBar"></div>
+        </div>
+        <p class="cork-hint" id="corkHint" aria-live="polite">Pressure · 0% — Drag cork up or tap</p>
+        <button type="button" class="btn gold" id="corkFallbackBtn">Pop for 2027</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ROOM 5: SUITE 2027 UNLOCKED (Task 5) -->
   <section class="folio" id="s-suite" hidden></section>
 </main>
 
 <div class="cam-flash" id="camFlash" aria-hidden="true"></div>
+<div class="night-curtain" id="nightCurtain" aria-hidden="true"></div>
+<canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+<div class="year-burst" id="yearBurst" hidden aria-hidden="true">
+  <div class="year-burst-inner">
+    <span class="year-num">2027</span>
+    <span class="year-sub">Happy New Year, <bdi lang="ar" dir="rtl" class="ar-inline" data-ar-name></bdi></span>
+  </div>
+</div>
 
 <!-- Security Alert Modal (Refaie Trap) -->
 <div class="modal" id="securityModal" hidden role="dialog" aria-modal="true" aria-labelledby="secTitle">
@@ -2278,6 +2609,332 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
       }
     }
   });
+
+  /* ---------- CELEBRATION FX ENGINE ---------- */
+  var FX = (function () {
+    var cols = ["#f2c15a", "#c8963e", "#e8788a", "#a81d34", "#fffdf8", "#157a5a"];
+    function setup() {
+      var c = $("fxCanvas");
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = window.innerWidth, H = window.innerHeight;
+      c.width = Math.round(W * dpr);
+      c.height = Math.round(H * dpr);
+      var ctx = c.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx: ctx, W: W, H: H };
+    }
+
+    function confetti(count) {
+      if (reduce) return;
+      var fx = setup(), ctx = fx.ctx, W = fx.W, H = fx.H;
+      var parts = [];
+      for (var i = 0; i < (count || 80); i++) {
+        parts.push({
+          x: W / 2 + (Math.random() - 0.5) * 120,
+          y: H * 0.36,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 13 - 4,
+          w: 5 + Math.random() * 6,
+          h: 3 + Math.random() * 4,
+          a: Math.random() * Math.PI,
+          va: (Math.random() - 0.5) * 0.28,
+          c: cols[i % cols.length]
+        });
+      }
+      var start = performance.now();
+      (function frame(now) {
+        var el = now - start;
+        ctx.clearRect(0, 0, W, H);
+        ctx.globalAlpha = el > 2000 ? Math.max(0, 1 - (el - 2000) / 1100) : 1;
+        parts.forEach(function (p) {
+          p.vy += 0.32;
+          p.vx *= 0.99;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.a += p.va;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.a);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+        if (el < 3100) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, W, H);
+      })(start);
+    }
+
+    function fireworks(duration) {
+      if (reduce) return;
+      var fx = setup(), ctx = fx.ctx, W = fx.W, H = fx.H;
+      var rockets = [], sparks = [], g = 0.15;
+      var start = performance.now(), lastLaunch = -1000;
+      function launch() {
+        var ty = H * (0.14 + Math.random() * 0.3);
+        rockets.push({
+          x: W * (0.14 + Math.random() * 0.72),
+          y: H,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: -Math.sqrt(2 * g * (H - ty)),
+          c: cols[Math.floor(Math.random() * cols.length)]
+        });
+      }
+      function burst(r) {
+        var n = 54 + Math.floor(Math.random() * 24);
+        var sp = 2.4 + Math.random() * 2.2;
+        for (var i = 0; i < n; i++) {
+          var a = (Math.PI * 2 * i) / n + Math.random() * 0.2;
+          var s = sp * (0.55 + Math.random() * 0.55);
+          sparks.push({
+            x: r.x, y: r.y,
+            vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+            life: 1, decay: 0.012 + Math.random() * 0.012,
+            c: Math.random() < 0.3 ? "#fffdf8" : r.c
+          });
+        }
+      }
+      launch(); launch(); launch();
+      (function frame(now) {
+        var el = now - start;
+        if (el < duration - 1200 && now - lastLaunch > 340) {
+          launch();
+          if (Math.random() < 0.45) launch();
+          lastLaunch = now;
+        }
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "source-over";
+        rockets = rockets.filter(function (r) {
+          r.vy += g; r.x += r.vx; r.y += r.vy;
+          ctx.fillStyle = r.c;
+          ctx.beginPath(); ctx.arc(r.x, r.y, 2.5, 0, 6.283); ctx.fill();
+          if (r.vy >= -0.3) { burst(r); return false; }
+          return true;
+        });
+        sparks = sparks.filter(function (p) {
+          p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.045;
+          p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+          if (p.life <= 0) return false;
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.1, 0, 6.283); ctx.fill();
+          ctx.globalAlpha = 1;
+          return true;
+        });
+        if (el < duration || rockets.length || sparks.length) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, W, H);
+      })(start);
+    }
+
+    return { confetti: confetti, fireworks: fireworks };
+  })();
+
+  /* ---------- ROOM 3: THE MIDNIGHT JACKPOT ---------- */
+  var REELS = [
+    ["Sunrise Hike", "Heavy Gym PR", "Late-Night Drive", "Coffee & Big Goals", "Special Night"],
+    ["Zero Phones", "Tarek Spots Badly", "Winner Buys Dinner", "No Rules After Dark", "Season 2"],
+    ["Midnight Rooftop", "رفاعي Cameo", "Bad Decisions", "Zero Sleep", "Stay Till Sunrise"]
+  ];
+  var CURATED_SPINS = [
+    {
+      vals: ["Heavy Gym PR", "Tarek Spots Badly", "Bad Decisions"],
+      review: "Spotting you without getting distracted is already an extreme sport. Two spins left to hit midnight."
+    },
+    {
+      vals: ["Sunrise Hike", "Winner Buys Dinner", "رفاعي Cameo"],
+      review: "Conquer a mountain peak by noon, completely lose our minds by midnight. Balanced. One spin left."
+    },
+    {
+      vals: ["Special Night", "Season 2", "Stay Till Sunrise"],
+      review: "TRIPLE GOLD JACKPOT. Management didn't even rig this one (okay, maybe a little). Midnight door unlocked.",
+      jackpot: true
+    }
+  ];
+  var EXTRA_REVIEWS = [
+    "Bonus spin logged. At this point our 2027 calendar is dangerously full.",
+    "Strong combo. Screenshot that before I claim I forgot.",
+    "Management approves this itinerary with zero hesitation."
+  ];
+  var spinning = false;
+
+  function setReelText(el, val) {
+    el.textContent = "";
+    if (val.indexOf("رفاعي") !== -1) {
+      var b = document.createElement("bdi");
+      b.lang = "ar"; b.dir = "rtl"; b.className = "ar-inline";
+      b.textContent = "رفاعي";
+      el.appendChild(b);
+      el.appendChild(document.createTextNode(" Cameo"));
+    } else {
+      el.textContent = val;
+    }
+  }
+
+  function renderJackpot() {
+    var s = S.spins;
+    $("spinCount").textContent = S.jackpotHit ? "Jackpot Hit · " + s + " spins" : "Spin " + Math.min(s, 3) + " of 3";
+    $("toMidnightBtn").hidden = !S.jackpotHit;
+    $("slotShell").classList.toggle("jackpot", !!S.jackpotHit);
+    $("slotBadge").textContent = S.jackpotHit ? "JACKPOT" : spinning ? "Spinning..." : "Ready";
+    $("spinBtn").textContent = S.jackpotHit ? "Spin again for fun" : "Pull for 2027";
+    if (S.jackpotHit) {
+      setReelText($("reel0"), "Special Night");
+      setReelText($("reel1"), "Season 2");
+      setReelText($("reel2"), "Stay Till Sunrise");
+      ["reel0", "reel1", "reel2"].forEach(function (id) { $(id).classList.add("gold-hit"); });
+      $("spinReviewBox").classList.add("hit");
+      if ($("spinReview").textContent.indexOf("Pull the lever") !== -1) {
+        $("spinReview").textContent = CURATED_SPINS[2].review;
+      }
+    }
+  }
+
+  function spinReels() {
+    if (spinning) return;
+    spinning = true;
+    $("spinBtn").disabled = true;
+    $("slotBadge").textContent = "Spinning...";
+    var nextSpinNum = S.spins + 1;
+    var target = nextSpinNum <= 3
+      ? CURATED_SPINS[nextSpinNum - 1]
+      : {
+          vals: [
+            REELS[0][Math.floor(Math.random() * REELS[0].length)],
+            REELS[1][Math.floor(Math.random() * REELS[1].length)],
+            REELS[2][Math.floor(Math.random() * REELS[2].length)]
+          ],
+          review: EXTRA_REVIEWS[nextSpinNum % EXTRA_REVIEWS.length],
+          jackpot: false
+        };
+
+    var stops = reduce ? [60, 120, 180] : [520, 820, 1140];
+    var els = [$("reel0"), $("reel1"), $("reel2")];
+    els.forEach(function (el) { el.classList.remove("gold-hit"); el.classList.add("spinning"); });
+
+    var timers = [0, 1, 2].map(function (idx) {
+      return setInterval(function () {
+        var arr = REELS[idx];
+        setReelText(els[idx], arr[Math.floor(Math.random() * arr.length)]);
+        if (idx === 0) SFX.play("reel");
+      }, reduce ? 35 : 75);
+    });
+
+    stops.forEach(function (ms, idx) {
+      setTimeout(function () {
+        clearInterval(timers[idx]);
+        els[idx].classList.remove("spinning");
+        setReelText(els[idx], target.vals[idx]);
+        SFX.play(target.jackpot ? "chime" : "tick");
+        if (idx === 2) {
+          S.spins = nextSpinNum;
+          if (target.jackpot) S.jackpotHit = true;
+          save();
+          $("spinReview").textContent = target.review;
+          $("spinReviewBox").classList.toggle("hit", !!target.jackpot);
+          if (target.jackpot) {
+            els.forEach(function (el) { el.classList.add("gold-hit"); });
+            FX.confetti(85);
+          }
+          spinning = false;
+          $("spinBtn").disabled = false;
+          renderJackpot();
+        }
+      }, ms);
+    });
+  }
+
+  $("spinBtn").addEventListener("click", spinReels);
+  $("toMidnightBtn").addEventListener("click", function () {
+    SFX.play("click");
+    go("countdown");
+  });
+  onEnter.jackpot = renderJackpot;
+
+  /* ---------- ROOM 4: 23:59 CHAMPAGNE POP ---------- */
+  var corkPressure = 0;
+  var corkDragY = null;
+  var corkPopping = false;
+
+  function setCorkPressure(p) {
+    corkPressure = Math.max(0, Math.min(100, p));
+    $("pressureBar").style.width = corkPressure + "%";
+    $("corkHandle").style.transform = "translateX(-50%) translateY(" + (-Math.round(corkPressure * 0.24)) + "px)";
+    $("bottleWrap").classList.toggle("tremble", corkPressure > 20 && corkPressure < 100 && !reduce);
+    $("corkHint").textContent = corkPressure >= 100
+      ? "POP! Welcome to 2027"
+      : "Pressure · " + Math.round(corkPressure) + "% — Drag cork up or tap";
+  }
+
+  function triggerCorkPop() {
+    if (corkPopping) return;
+    corkPopping = true;
+    S.corkPopped = true;
+    save();
+    setCorkPressure(100);
+    $("corkFallbackBtn").disabled = true;
+    $("corkHandle").disabled = true;
+    $("bottleWrap").classList.remove("tremble");
+    $("clockReadout").textContent = "00:00:00";
+    SFX.play("pop");
+
+    var burst = $("yearBurst"), curtain = $("nightCurtain");
+    burst.hidden = false;
+    var inner = burst.firstElementChild;
+    inner.style.animation = "none"; void inner.offsetWidth; inner.style.animation = "";
+
+    if (!reduce) {
+      curtain.classList.remove("show"); void curtain.offsetWidth; curtain.classList.add("show");
+      FX.fireworks(4600);
+    }
+
+    setTimeout(function () {
+      burst.hidden = true;
+      corkPopping = false;
+      go("suite");
+    }, reduce ? 350 : 2700);
+  }
+
+  $("corkHandle").addEventListener("pointerdown", function (e) {
+    if (corkPopping) return;
+    e.preventDefault();
+    if ($("corkHandle").setPointerCapture) {
+      try { $("corkHandle").setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    corkDragY = e.clientY;
+    SFX.play("tick");
+  });
+  $("corkHandle").addEventListener("pointermove", function (e) {
+    if (corkDragY === null || corkPopping) return;
+    var dy = corkDragY - e.clientY;
+    if (dy > 0) {
+      setCorkPressure(Math.min(100, corkPressure + dy * 1.1));
+      corkDragY = e.clientY;
+      if (corkPressure >= 100) {
+        corkDragY = null;
+        triggerCorkPop();
+      }
+    }
+  });
+  $("corkHandle").addEventListener("pointerup", function () {
+    if (corkDragY === null || corkPopping) return;
+    corkDragY = null;
+    // Each quick tap adds 36% so 3 taps pops smoothly
+    setCorkPressure(corkPressure + 36);
+    if (corkPressure >= 100) triggerCorkPop();
+  });
+  $("corkHandle").addEventListener("pointercancel", function () { corkDragY = null; });
+  $("corkFallbackBtn").addEventListener("click", triggerCorkPop);
+
+  onEnter.countdown = function () {
+    corkPopping = false;
+    corkDragY = null;
+    $("clockReadout").textContent = "23:59:59";
+    $("corkFallbackBtn").disabled = false;
+    $("corkHandle").disabled = false;
+    setCorkPressure(0);
+  };
 
   /* Expose clean read/test handle */
   window.__SUITE__ = {
