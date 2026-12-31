@@ -487,6 +487,172 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
 .scan-row.warn .dots{border-color:rgba(168,29,52,.45)}
 .scan-row.ok .v{color:var(--emerald)}
 
+/* Room 1: 2026 Vault scratch cards & Refaie trap */
+.scratch-grid{display:grid;gap:14px}
+.scratch-card{
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  background:var(--card-warm);
+  overflow:hidden;
+  box-shadow:3px 3px 0 var(--rule);
+  transition:box-shadow .2s, border-color .2s;
+}
+.scratch-card.revealed{
+  background:var(--card);
+  box-shadow:3px 3px 0 var(--gold);
+}
+.scratch-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-bottom:1px dashed var(--rule);
+  background:var(--card);
+}
+.peel-btn{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+  background:var(--gold-pale);
+  border:1px solid var(--gold);
+  border-radius:999px;
+  padding:4px 10px;
+  min-height:28px;
+  cursor:pointer;
+}
+.peel-btn:hover{background:var(--gold-soft)}
+.scratch-stage{
+  position:relative;
+  min-height:112px;
+  display:grid;
+  align-items:center;
+  padding:16px 14px;
+}
+.scratch-secret{
+  display:grid;
+  gap:4px;
+}
+.scratch-secret strong{
+  font-family:var(--font-display);
+  font-size:17.5px;
+  line-height:1.2;
+}
+.scratch-secret p{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.foil{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:crosshair;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  transition:opacity .35s ease;
+}
+.foil.cleared{opacity:0;pointer-events:none}
+
+.hazard-box{
+  border:1.5px dashed var(--crimson);
+  border-radius:10px;
+  padding:14px;
+  display:grid;
+  gap:10px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(168,29,52,.05) 0 10px, transparent 10px 20px),
+    var(--crimson-soft);
+}
+.hazard-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--crimson);
+}
+.vault-progress{
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.vault-progress.all{color:var(--emerald)}
+
+/* Camera flash & modal */
+.cam-flash{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  background:#ffffff;
+  opacity:0;
+  pointer-events:none;
+}
+.cam-flash.pop{animation:camFlash .45s ease-out both}
+@keyframes camFlash{
+  0%{opacity:.95}
+  100%{opacity:0}
+}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:var(--scrim);
+  display:grid;
+  place-items:center;
+  overflow-y:auto;
+  padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.modal-card{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:12px;
+  box-shadow:6px 6px 0 var(--crimson);
+  overflow:hidden;
+  animation:folioIn .28s ease both;
+}
+.modal-card .stamp{top:56px;right:16px}
+.dossier-dl{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:8px 14px;
+  margin:0;
+  padding:14px;
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  background:var(--card-warm);
+}
+.dossier-dl dt{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding-top:3px;
+}
+.dossier-dl dd{margin:0;font-weight:600;min-width:0;font-size:14.5px}
+.quote-box{
+  border-left:3px solid var(--crimson);
+  background:var(--crimson-soft);
+  padding:10px 12px;
+  border-radius:0 8px 8px 0;
+  font-size:14.5px;
+}
+.warn-msg{min-height:1.4em;font-weight:600;color:var(--crimson);font-size:14px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -566,8 +732,81 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
     </div>
   </section>
 
-  <!-- ROOM 1: THE 2026 VAULT (Task 2) -->
-  <section class="folio" id="s-vault" hidden></section>
+  <!-- ROOM 1: THE 2026 VAULT -->
+  <section class="folio" id="s-vault" hidden aria-labelledby="vaultHeading">
+    <div class="folio-head">
+      <span>2026 Activity Vault</span>
+      <span>3 Foil Seals</span>
+    </div>
+    <div class="folio-body">
+      <div>
+        <p class="eyebrow">Step 02 · Confidential Recap</p>
+        <h2 id="vaultHeading" style="margin-top:4px">Scratch off your 2026 file, Lily.</h2>
+        <p class="fine" style="margin-top:6px">Rub the gold foil off all three cards to unlock your 2027 renewal. (Or tap <em>Peel</em> if your thumbs are still sore from the gym.)</p>
+      </div>
+
+      <p class="vault-progress" id="vaultProgress" aria-live="polite">0 of 3 seals cleared</p>
+
+      <div class="scratch-grid" id="scratchGrid">
+        <article class="scratch-card" data-scratch-id="day">
+          <div class="scratch-top">
+            <span class="eyebrow">File 01 · Daytime Lily</span>
+            <button type="button" class="peel-btn" data-peel="day">Peel</button>
+          </div>
+          <div class="scratch-stage">
+            <div class="scratch-secret">
+              <strong>The disciplined powerhouse</strong>
+              <p>Ambitious, hitting the gym, chasing summits, locked in on building her future. Respectfully, it's unfair how attractive that is.</p>
+            </div>
+            <canvas class="foil" data-foil="day" aria-label="Scratch off card 1"></canvas>
+          </div>
+        </article>
+
+        <article class="scratch-card" data-scratch-id="night">
+          <div class="scratch-top">
+            <span class="eyebrow">File 02 · After-Midnight Lily</span>
+            <button type="button" class="peel-btn" data-peel="night">Peel</button>
+          </div>
+          <div class="scratch-stage">
+            <div class="scratch-secret">
+              <strong>Discipline status: vanished</strong>
+              <p>Somehow every ounce of that daytime composure evaporates the exact second it's just the two of us. Zero complaints from management.</p>
+            </div>
+            <canvas class="foil" data-foil="night" aria-label="Scratch off card 2"></canvas>
+          </div>
+        </article>
+
+        <article class="scratch-card" data-scratch-id="special">
+          <div class="scratch-top">
+            <span class="eyebrow">File 03 · 2026 Highlight</span>
+            <button type="button" class="peel-btn" data-peel="special">Peel</button>
+          </div>
+          <div class="scratch-stage">
+            <div class="scratch-secret">
+              <strong>Archived under "Special Night&trade;"</strong>
+              <p>Zero witnesses, five-star reviews, zero regrets &mdash; and we are definitely still pretending to be completely innocent in public.</p>
+            </div>
+            <canvas class="foil" data-foil="special" aria-label="Scratch off card 3"></canvas>
+          </div>
+        </article>
+      </div>
+
+      <div class="hazard-box">
+        <div class="hazard-head">
+          <span>Restricted Guest File</span>
+          <span>Do Not Open</span>
+        </div>
+        <p class="fine" style="color:var(--ink)">Hotel security explicitly advises you <strong>not</strong> to open the classified <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> file below.</p>
+        <div class="actions">
+          <button type="button" class="btn crimson" id="refaieBtn">CLASSIFIED: <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> &mdash; Do Not Open</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="toContractBtn" disabled>Proceed to 2027 Renewal &rarr;</button>
+      </div>
+    </div>
+  </section>
 
   <!-- ROOM 2: THE 2027 RENEWAL CONTRACT (Task 3) -->
   <section class="folio" id="s-contract" hidden></section>
@@ -581,6 +820,40 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
   <!-- ROOM 5: SUITE 2027 UNLOCKED (Task 5) -->
   <section class="folio" id="s-suite" hidden></section>
 </main>
+
+<div class="cam-flash" id="camFlash" aria-hidden="true"></div>
+
+<!-- Security Alert Modal (Refaie Trap) -->
+<div class="modal" id="securityModal" hidden role="dialog" aria-modal="true" aria-labelledby="secTitle">
+  <div class="modal-card">
+    <div class="folio-head" style="background:var(--crimson-soft);color:var(--crimson)">
+      <span>Suite Security Alert</span>
+      <span>Cam #04K</span>
+    </div>
+    <div class="folio-body">
+      <span class="stamp crimson">Caught</span>
+      <div>
+        <p class="eyebrow" style="color:var(--crimson)">Caught in 4K</p>
+        <h2 id="secTitle" style="margin-top:4px">Didn't even hesitate.</h2>
+      </div>
+      <dl class="dossier-dl">
+        <dt>Subject</dt><dd><bdi lang="ar" dir="rtl" class="ar-inline" data-ar-name></bdi> &middot; Lily</dd>
+        <dt>Offense</dt><dd>Opened the restricted <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> file immediately</dd>
+        <dt>Reaction time</dt><dd id="secTime"></dd>
+        <dt>Self-control</dt><dd>Still missing</dd>
+      </dl>
+      <div class="quote-box">
+        <p class="eyebrow" style="color:var(--crimson);margin-bottom:4px">Statement from <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi></p>
+        <p>"Tell Lily happy new year. Honestly flattered she checked on me first."</p>
+      </div>
+      <p class="warn-msg" id="secNote" aria-live="polite"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="secGuiltyBtn">Guilty, take me back</button>
+        <button type="button" class="btn ghost" id="secExcuseBtn">It was an accident</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -1044,6 +1317,234 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
     }
   });
   $("soundToggle").addEventListener("click", SFX.toggle);
+
+  /* ---------- ROOM 1: THE 2026 VAULT ---------- */
+  var SCRATCH_IDS = ["day", "night", "special"];
+  var SCRATCH_LABELS = { day: "01 · SCRATCH HERE", night: "02 · SCRATCH HERE", special: "03 · SCRATCH HERE" };
+  var vaultEnteredAt = 0;
+  var foilControllers = {};
+
+  function paintFoil(canvas, id) {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+
+    var grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#c8963e");
+    grad.addColorStop(0.32, "#f0d592");
+    grad.addColorStop(0.55, "#b9862d");
+    grad.addColorStop(0.8, "#f3dc9d");
+    grad.addColorStop(1, "#b48129");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle brushed diagonal foil texture
+    ctx.strokeStyle = "rgba(255,253,248,0.18)";
+    ctx.lineWidth = 1;
+    for (var x = -h; x < w + h; x += 9) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + h, h);
+      ctx.stroke();
+    }
+
+    // Subtle foil border & embossed prompt
+    ctx.strokeStyle = "rgba(27,18,21,0.22)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+
+    ctx.fillStyle = "rgba(27,18,21,0.72)";
+    ctx.font = "700 12px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(SCRATCH_LABELS[id] || "SCRATCH HERE", w / 2, h / 2 - 6);
+    ctx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillStyle = "rgba(27,18,21,0.58)";
+    ctx.fillText("Rub foil with finger or cursor", w / 2, h / 2 + 12);
+  }
+
+  function clearedRatio(canvas) {
+    var ctx = canvas.getContext("2d", { willReadFrequently: true });
+    var w = canvas.width, h = canvas.height;
+    if (!w || !h) return 0;
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var step = 16;
+    var total = 0, cleared = 0;
+    for (var y = 0; y < h; y += step) {
+      for (var x = 0; x < w; x += step) {
+        total++;
+        if (data[(y * w + x) * 4 + 3] < 40) cleared++;
+      }
+    }
+    return total ? cleared / total : 0;
+  }
+
+  function markScratched(id) {
+    if (S.scratched.indexOf(id) === -1) {
+      S.scratched.push(id);
+      save();
+      SFX.play("chime");
+    }
+    updateVaultUI();
+  }
+
+  function updateVaultUI() {
+    SCRATCH_IDS.forEach(function (id) {
+      var done = S.scratched.indexOf(id) !== -1;
+      var card = document.querySelector("[data-scratch-id='" + id + "']");
+      var canvas = document.querySelector("canvas[data-foil='" + id + "']");
+      var peel = document.querySelector("[data-peel='" + id + "']");
+      if (card) card.classList.toggle("revealed", done);
+      if (canvas) canvas.classList.toggle("cleared", done);
+      if (peel) peel.hidden = done;
+    });
+    var n = S.scratched.length;
+    var prog = $("vaultProgress");
+    prog.textContent = n >= 3 ? "All 3 seals cleared — 2027 Renewal unlocked" : n + " of 3 seals cleared";
+    prog.classList.toggle("all", n >= 3);
+    $("toContractBtn").disabled = n < 3;
+  }
+
+  function initFoil(id) {
+    var canvas = document.querySelector("canvas[data-foil='" + id + "']");
+    if (!canvas) return;
+    if (S.scratched.indexOf(id) === -1) {
+      paintFoil(canvas, id);
+    } else if (canvas.width === 0 || canvas.height === 0) {
+      var rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.round(rect.width));
+      canvas.height = Math.max(1, Math.round(rect.height));
+    }
+    if (foilControllers[id]) return;
+
+    var drawing = false;
+    var lastPt = null;
+    function getPt(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+    function eraseLine(a, b) {
+      var ctx = canvas.getContext("2d");
+      var dpr = canvas.width / Math.max(1, canvas.getBoundingClientRect().width);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 42;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, 21, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    canvas.addEventListener("pointerdown", function (e) {
+      if (S.scratched.indexOf(id) !== -1) return;
+      e.preventDefault();
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      drawing = true;
+      lastPt = getPt(e);
+      eraseLine(lastPt, lastPt);
+      SFX.play("tick");
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!drawing || S.scratched.indexOf(id) !== -1) return;
+      var pt = getPt(e);
+      eraseLine(lastPt || pt, pt);
+      lastPt = pt;
+    });
+    function finishStroke() {
+      if (!drawing) return;
+      drawing = false;
+      lastPt = null;
+      if (S.scratched.indexOf(id) === -1 && clearedRatio(canvas) >= 0.45) {
+        markScratched(id);
+      }
+    }
+    canvas.addEventListener("pointerup", finishStroke);
+    canvas.addEventListener("pointercancel", finishStroke);
+    foilControllers[id] = true;
+  }
+
+  document.querySelectorAll("[data-peel]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      markScratched(btn.getAttribute("data-peel"));
+    });
+  });
+
+  function openSecurityModal() {
+    var elapsed = Math.max(0.1, +((performance.now() - vaultEnteredAt) / 1000).toFixed(1));
+    if (!S.refaieClicked) {
+      S.refaieClicked = true;
+      S.refaieTimeSec = elapsed;
+      save();
+    }
+    var speedNote = S.refaieTimeSec < 5 ? "New hotel record." : S.refaieTimeSec < 15 ? "Zero hesitation." : "Tried to act patient, still folded.";
+    $("secTime").textContent = S.refaieTimeSec.toFixed(1) + " seconds. " + speedNote;
+    $("secExcuseBtn").hidden = !!S.refaieExcuseTried;
+    $("secNote").textContent = S.refaieExcuseTried ? "Nobody accidentally opens a classified رفاعي file, Lily. Own it." : "";
+
+    var flash = $("camFlash");
+    flash.classList.remove("pop");
+    void flash.offsetWidth;
+    flash.classList.add("pop");
+    SFX.play("alarm");
+
+    $("securityModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function () { $("secGuiltyBtn").focus(); }, 40);
+  }
+
+  $("refaieBtn").addEventListener("click", openSecurityModal);
+  $("secExcuseBtn").addEventListener("click", function () {
+    S.refaieExcuseTried = true;
+    save();
+    $("secExcuseBtn").hidden = true;
+    $("secNote").textContent = "Nobody accidentally opens a classified رفاعي file, Lily. Own it.";
+    SFX.play("alarm");
+    $("secGuiltyBtn").focus();
+  });
+  $("secGuiltyBtn").addEventListener("click", function () {
+    $("securityModal").hidden = true;
+    document.body.style.overflow = "";
+    SFX.play("click");
+  });
+  $("toContractBtn").addEventListener("click", function () {
+    if (S.scratched.length < 3) return;
+    SFX.play("click");
+    go("contract");
+  });
+
+  onEnter.vault = function () {
+    vaultEnteredAt = performance.now();
+    updateVaultUI();
+    requestAnimationFrame(function () {
+      SCRATCH_IDS.forEach(initFoil);
+    });
+    // Also size synchronously so immediate checks see non-zero canvas right after enter
+    SCRATCH_IDS.forEach(initFoil);
+  };
+
+  window.addEventListener("resize", function () {
+    if (S.step === "vault") {
+      SCRATCH_IDS.forEach(function (id) {
+        if (S.scratched.indexOf(id) === -1) {
+          var c = document.querySelector("canvas[data-foil='" + id + "']");
+          if (c) paintFoil(c, id);
+        }
+      });
+    }
+  });
 
   /* Expose clean read/test handle */
   window.__SUITE__ = {

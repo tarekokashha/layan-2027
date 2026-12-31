@@ -128,6 +128,75 @@ class TestMidnightSuite(MidnightSuiteTestBase):
         finally:
             ctx.close()
 
+    def test_vault_scratch_and_refaie_trap(self):
+        ctx, page, errors = self.new_mobile_page()
+        try:
+            page.goto(self.base_url, wait_until="domcontentloaded")
+            page.evaluate("window.__SUITE__.go('vault');")
+            self.assertTrue(page.locator("#s-vault").is_visible())
+
+            # Zero horizontal overflow at 390px
+            self.assertFalse(
+                page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            )
+
+            # 1. All 3 foil canvases initialize with non-zero dimensions when visible
+            foils = page.locator("#s-vault canvas.foil")
+            self.assertEqual(foils.count(), 3)
+            for idx in range(3):
+                dims = foils.nth(idx).evaluate("c => ({w: c.width, h: c.height})")
+                self.assertGreater(dims["w"], 0)
+                self.assertGreater(dims["h"], 0)
+
+            # 2. Next CTA starts disabled
+            self.assertTrue(page.locator("#toContractBtn").is_disabled())
+
+            # 3. Scratch first ticket via pointer drag strokes until auto-cleared (>= 45%)
+            first_foil = page.locator("[data-scratch-id='day'] canvas.foil")
+            box = first_foil.bounding_box()
+            self.assertIsNotNone(box)
+            for row in range(6):
+                y = box["y"] + box["height"] * (0.12 + row * 0.15)
+                page.mouse.move(box["x"] + 8, y)
+                page.mouse.down()
+                page.mouse.move(box["x"] + box["width"] - 8, y, steps=8)
+                page.mouse.up()
+            page.wait_for_timeout(200)
+            scratched = page.evaluate("window.__SUITE__.state().scratched")
+            self.assertIn("day", scratched)
+
+            # 4. Accessible peel fallback reveals tickets 2 & 3, enabling #toContractBtn
+            page.locator("[data-scratch-id='night'] .peel-btn").click()
+            page.locator("[data-scratch-id='special'] .peel-btn").click()
+            self.assertEqual(
+                len(page.evaluate("window.__SUITE__.state().scratched")), 3
+            )
+            self.assertFalse(page.locator("#toContractBtn").is_disabled())
+
+            # 5. Restricted Refaie trap modal records reaction time & handles excuse button
+            page.wait_for_timeout(150)
+            page.locator("#refaieBtn").click()
+            self.assertTrue(page.locator("#securityModal").is_visible())
+            self.assertIn("CAUGHT", page.locator("#securityModal").inner_text().upper())
+            sec_time = page.evaluate("window.__SUITE__.state().refaieTimeSec")
+            self.assertIsNotNone(sec_time)
+            self.assertGreater(sec_time, 0)
+
+            page.locator("#secExcuseBtn").click()
+            self.assertTrue(page.evaluate("window.__SUITE__.state().refaieExcuseTried"))
+            self.assertTrue(page.locator("#secExcuseBtn").is_hidden())
+            self.assertTrue(len(page.locator("#secNote").inner_text().strip()) > 0)
+
+            page.locator("#secGuiltyBtn").click()
+            self.assertTrue(page.locator("#securityModal").is_hidden())
+
+            # 6. Proceed to Contract
+            page.locator("#toContractBtn").click()
+            self.assertTrue(page.locator("#s-contract").is_visible())
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+
 
 if __name__ == "__main__":
     unittest.main()
