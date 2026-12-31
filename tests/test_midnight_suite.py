@@ -462,6 +462,148 @@ class TestMidnightSuite(MidnightSuiteTestBase):
         finally:
             ctx.close()
 
+    def test_final_review_regressions(self):
+        ctx, page, errors = self.new_mobile_page(reduced_motion=True)
+        try:
+            # #1 Critical: malformed/wrong-type localStorage payloads never crash on load
+            bad_payloads = [
+                {"step": "suite", "deckCategory": "bogus"},
+                {"step": "suite", "refaieClicked": True, "refaieTimeSec": None, "innocenceAttempts": 1},
+                {"step": "suite", "vouchers": ["custom", "fake", "custom"], "customVoucherText": 123, "rating": 5},
+                {"step": "suite", "deckSeen": []},
+                {"step": "vault", "scratched": ["fake", "fake", "fake"], "refaieClicked": True, "refaieTimeSec": "fast"},
+                {"step": "contract", "finalInnocence": "nope"},
+            ]
+            page.goto(self.base_url, wait_until="domcontentloaded")
+            for payload in bad_payloads:
+                page.evaluate(
+                    "p => localStorage.setItem('layan-suite-2027-v1', JSON.stringify(p))",
+                    payload,
+                )
+                page.reload(wait_until="domcontentloaded")
+            # Specifically check vault fake-scratched doesn't unlock CTA & refaie click doesn't crash
+            page.evaluate(
+                "localStorage.setItem('layan-suite-2027-v1', JSON.stringify({step:'vault',scratched:['fake','fake','fake'],refaieClicked:true,refaieTimeSec:'fast'}));"
+            )
+            page.reload(wait_until="domcontentloaded")
+            self.assertTrue(page.locator("#toContractBtn").is_disabled())
+            page.locator("#refaieBtn").click()
+            self.assertTrue(page.locator("#securityModal").is_visible())
+
+            # #7 Important: Escape closes #securityModal and unlocks body scroll; leaving room closes it too
+            page.keyboard.press("Escape")
+            self.assertTrue(page.locator("#securityModal").is_hidden())
+            self.assertEqual(page.evaluate("document.body.style.overflow"), "")
+            page.locator("#refaieBtn").click()
+            self.assertTrue(page.locator("#securityModal").is_visible())
+            page.evaluate("window.__SUITE__.go('lobby');")
+            self.assertTrue(page.locator("#securityModal").is_hidden())
+            self.assertEqual(page.evaluate("document.body.style.overflow"), "")
+
+            # #2 Important: Height-only mobile address-bar resize does NOT wipe partial foil scratch
+            page.evaluate("window.__SUITE__.go('vault');")
+            foil = page.locator("[data-scratch-id='day'] canvas.foil")
+            box = foil.bounding_box()
+            page.mouse.move(box["x"] + 20, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + 120, box["y"] + box["height"] / 2, steps=6)
+            page.mouse.up()
+            before_clear = foil.evaluate(
+                "c => { const d = c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=64) if(d[i]<40) n++; return n; }"
+            )
+            self.assertGreater(before_clear, 0)
+            page.set_viewport_size({"width": 390, "height": 760})
+            page.wait_for_timeout(120)
+            after_clear = foil.evaluate(
+                "c => { const d = c.getContext('2d').getImageData(0,0,c.width,c.height).data; let n=0; for(let i=3;i<d.length;i+=64) if(d[i]<40) n++; return n; }"
+            )
+            self.assertGreater(after_clear, 0, "Height-only resize wiped partial foil scratch")
+            page.set_viewport_size({"width": 390, "height": 844})
+
+            # #3 Important: Spin 4+ shows rolled reels instead of snapping back to Jackpot trio
+            page.evaluate("window.__SUITE__.go('jackpot');")
+            for _ in range(3):
+                page.locator("#spinBtn").click()
+                page.wait_for_timeout(300)
+            self.assertTrue(page.evaluate("window.__SUITE__.state().jackpotHit"))
+            saw_non_jackpot = False
+            for _ in range(8):
+                page.locator("#spinBtn").click()
+                page.wait_for_timeout(300)
+                trio = [
+                    page.locator("#reel0").inner_text().strip(),
+                    page.locator("#reel1").inner_text().strip(),
+                    page.locator("#reel2").inner_text().strip(),
+                ]
+                if trio != ["Special Night", "Season 2", "Stay Till Sunrise"]:
+                    saw_non_jackpot = True
+                    break
+            self.assertTrue(saw_non_jackpot, "Bonus spins always overwrote back to Jackpot trio")
+
+            # Visual QA: .btn.gold hover maintains readable gold background (not dark #291c20)
+            page.locator("#spinBtn").hover()
+            bg = page.locator("#spinBtn").evaluate("el => getComputedStyle(el).backgroundColor")
+            self.assertNotEqual(bg, "rgb(41, 28, 32)", ".btn.gold turned unreadable dark on hover")
+
+            # #5 Important: Leaving Jackpot mid-spin cancels spin timers; leaving Countdown cancels pop redirect
+            spins_before = page.evaluate("window.__SUITE__.state().spins")
+            page.locator("#spinBtn").click()
+            page.evaluate("window.__SUITE__.go('lobby');")
+            page.wait_for_timeout(350)
+            self.assertEqual(page.evaluate("window.__SUITE__.state().spins"), spins_before)
+
+            page.evaluate("window.__SUITE__.go('countdown');")
+            page.locator("#corkFallbackBtn").click()
+            page.evaluate("window.__SUITE__.go('jackpot');")
+            page.wait_for_timeout(500)
+            self.assertTrue(page.locator("#s-jackpot").is_visible(), "Stale countdown timer hijacked navigation")
+
+            # #6 Important: #skyBox does not misfire on pointerdown alone (uses click)
+            page.evaluate("window.__SUITE__.go('suite');")
+            sparks_before = page.evaluate("window.__SUITE__.state().sparksLaunched")
+            page.locator("#skyBox").dispatch_event("pointerdown")
+            self.assertEqual(page.evaluate("window.__SUITE__.state().sparksLaunched"), sparks_before)
+
+            # #8 Important: Changing voucher hides stale #passFallback
+            page.evaluate(
+                "Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) }, configurable: true });"
+            )
+            page.locator("[data-voucher-id='hike']").click()
+            page.locator("#starGroup button[data-star='5']").click()
+            page.locator("#copyPassBtn").click()
+            page.wait_for_timeout(100)
+            self.assertTrue(page.locator("#passFallback").is_visible())
+            page.locator("[data-voucher-id='gym']").click()
+            self.assertTrue(page.locator("#passFallback").is_hidden())
+
+            # #13 Important: Midnight Deck card height >= 220px & front has rotateY(0deg)
+            deck_h = page.locator("#deckCard").evaluate("el => el.getBoundingClientRect().height")
+            self.assertGreaterEqual(deck_h, 220)
+
+            # #4 Important: Replay resets Contract (#signBox hidden, slider=50) & Jackpot reels cleanly
+            page.evaluate("window.__SUITE__.go('contract');")
+            page.locator("#innocenceRange").evaluate("el=>{el.value='20';el.dispatchEvent(new Event('input',{bubbles:true}))}")
+            page.locator("#lockInnocenceBtn").click()
+            for _ in range(3):
+                page.locator("#contractOpts button").last.click()
+                page.locator("#contractNextQBtn").click()
+            self.assertTrue(page.locator("#signBox").is_visible())
+
+            page.evaluate("window.__SUITE__.go('suite');")
+            page.locator("#replayBtn").click()
+            page.evaluate("window.__SUITE__.go('contract');")
+            self.assertTrue(page.locator("#signBox").is_hidden(), "Replay left #signBox visible")
+            self.assertEqual(int(page.locator("#innocenceRange").input_value()), 50)
+            self.assertEqual(page.locator("#innocenceMsg").inner_text().strip(), "")
+
+            page.evaluate("window.__SUITE__.go('jackpot');")
+            self.assertNotIn("gold-hit", page.locator("#reel0").get_attribute("class") or "")
+            self.assertNotIn("JACKPOT", page.locator("#spinReview").inner_text())
+
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+
 
 if __name__ == "__main__":
     unittest.main()

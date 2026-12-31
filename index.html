@@ -360,12 +360,14 @@ h3{font-size:20px}
   border-color:var(--ink);
   box-shadow:3px 3px 0 var(--ink);
 }
+.btn.crimson:hover:not(:disabled){background:#be223c;color:var(--on-ink)}
 .btn.gold{
   background:var(--gold);
   color:var(--ink);
   border-color:var(--ink);
   box-shadow:3px 3px 0 var(--ink);
 }
+.btn.gold:hover:not(:disabled){background:#d9a94e;color:var(--ink)}
 .link-btn{
   font:inherit;
   font-size:13.5px;
@@ -623,7 +625,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
   overflow:hidden;
   animation:folioIn .28s ease both;
 }
-.modal-card .stamp{top:56px;right:16px}
+.modal-card .stamp{top:48px;right:14px;font-size:13px;padding:3px 9px}
 .dossier-dl{
   display:grid;
   grid-template-columns:auto 1fr;
@@ -1358,7 +1360,7 @@ textarea.suite-input{
 .deck-card{
   position:relative;
   width:100%;
-  min-height:186px;
+  min-height:224px;
   border:0;
   padding:0;
   background:transparent;
@@ -1385,6 +1387,7 @@ textarea.suite-input{
   background:linear-gradient(145deg, #251921, #150f14);
   border:1.5px solid var(--gold);
   color:var(--gold-soft);
+  transform:rotateY(0deg);
 }
 .deck-monogram{
   font-family:var(--font-ar);
@@ -1400,6 +1403,7 @@ textarea.suite-input{
   align-content:space-between;
   justify-items:stretch;
   text-align:left;
+  overflow-y:auto;
 }
 .deck-back-text{
   font-family:var(--font-display);
@@ -1528,7 +1532,7 @@ textarea.suite-input{
       <div>
         <p class="eyebrow">Step 02 · Confidential Recap</p>
         <h2 id="vaultHeading" style="margin-top:4px">Scratch off your 2026 file, Lily.</h2>
-        <p class="fine" style="margin-top:6px">Rub the gold foil off all three cards to unlock your 2027 renewal. (Or tap <em>Peel</em> if your thumbs are still sore from the gym.)</p>
+        <p class="fine" style="margin-top:6px">Rub the gold foil off all three cards to unlock your 2027 renewal. (Or tap <strong>Peel</strong> if your thumbs are still sore from the gym.)</p>
       </div>
 
       <p class="vault-progress" id="vaultProgress" aria-live="polite">0 of 3 seals cleared</p>
@@ -1946,7 +1950,7 @@ textarea.suite-input{
     </div>
     <div class="folio-body">
       <span class="stamp crimson">Caught</span>
-      <div>
+      <div style="padding-right:92px">
         <p class="eyebrow" style="color:var(--crimson)">Caught in 4K</p>
         <h2 id="secTitle" style="margin-top:4px">Didn't even hesitate.</h2>
       </div>
@@ -2084,6 +2088,28 @@ textarea.suite-input{
   })();
 
   /* ---------- Resilient State Store ---------- */
+  var VALID_SCRATCH = ["day", "night", "special"];
+  var VALID_SECRETS = ["lobby", "suite"];
+  var VALID_VOUCHERS = ["hike", "gym", "special2", "control", "truth", "refaie", "drive", "custom"];
+  var VALID_QUIZ_KEYS = ["recovery", "sequel", "rule1"];
+  var VALID_DECK_CATS = ["smile", "flirty", "deep"];
+
+  function nonNegInt(v) {
+    return typeof v === "number" && isFinite(v) && v >= 0 ? Math.floor(v) : 0;
+  }
+  function dedupeWhitelist(arr, allowed, maxLen) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var v = arr[i];
+      if (typeof v === "string" && allowed.indexOf(v) !== -1 && out.indexOf(v) === -1) {
+        out.push(v);
+        if (maxLen && out.length >= maxLen) break;
+      }
+    }
+    return out;
+  }
+
   function fresh() {
     return {
       step: "lobby",
@@ -2101,6 +2127,8 @@ textarea.suite-input{
       signed: false,
       spins: 0,
       jackpotHit: false,
+      lastReels: null,
+      lastSpinReview: "",
       corkPopped: false,
       sparksLaunched: 0,
       letterOpened: false,
@@ -2119,26 +2147,65 @@ textarea.suite-input{
     var base = fresh();
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return base;
     var s = Object.assign(base, raw);
-    if (STEPS.indexOf(s.step) === -1) s.step = "lobby";
-    if (!Array.isArray(s.visited)) s.visited = ["lobby"];
-    s.visited = s.visited.filter(function (v) { return STEPS.indexOf(v) !== -1; });
+    s.step = typeof s.step === "string" && STEPS.indexOf(s.step) !== -1 ? s.step : "lobby";
+    s.visited = dedupeWhitelist(s.visited, STEPS);
     if (s.visited.indexOf("lobby") === -1) s.visited.unshift("lobby");
     if (s.visited.indexOf(s.step) === -1) s.visited.push(s.step);
-    if (!Array.isArray(s.scratched)) s.scratched = [];
-    if (!Array.isArray(s.secretsFound)) s.secretsFound = [];
-    if (!Array.isArray(s.vouchers)) s.vouchers = [];
-    s.vouchers = s.vouchers.slice(0, 3);
-    if (!s.quizAnswers || typeof s.quizAnswers !== "object" || Array.isArray(s.quizAnswers)) s.quizAnswers = {};
-    if (!s.deckSeen || typeof s.deckSeen !== "object") s.deckSeen = { smile: [], flirty: [], deep: [] };
-    ["smile", "flirty", "deep"].forEach(function (k) {
-      if (!Array.isArray(s.deckSeen[k])) s.deckSeen[k] = [];
-    });
-    if (typeof s.pullAways !== "number" || s.pullAways < 0) s.pullAways = 0;
-    if (typeof s.innocenceAttempts !== "number" || s.innocenceAttempts < 0) s.innocenceAttempts = 0;
-    if (typeof s.cancelDodges !== "number" || s.cancelDodges < 0) s.cancelDodges = 0;
-    if (typeof s.spins !== "number" || s.spins < 0) s.spins = 0;
-    if (typeof s.sparksLaunched !== "number" || s.sparksLaunched < 0) s.sparksLaunched = 0;
-    if (typeof s.ratingAttempts !== "number" || s.ratingAttempts < 0) s.ratingAttempts = 0;
+
+    s.lobbyDone = !!s.lobbyDone;
+    s.pullAways = nonNegInt(s.pullAways);
+    s.scratched = dedupeWhitelist(s.scratched, VALID_SCRATCH);
+    s.refaieClicked = !!s.refaieClicked;
+    s.refaieTimeSec = typeof s.refaieTimeSec === "number" && isFinite(s.refaieTimeSec) && s.refaieTimeSec >= 0
+      ? s.refaieTimeSec : null;
+    s.refaieExcuseTried = !!s.refaieExcuseTried;
+    s.innocenceAttempts = nonNegInt(s.innocenceAttempts);
+    s.finalInnocence = typeof s.finalInnocence === "number" && isFinite(s.finalInnocence) && s.finalInnocence >= 0 && s.finalInnocence <= 100
+      ? Math.round(s.finalInnocence) : null;
+
+    var cleanQuiz = {};
+    if (s.quizAnswers && typeof s.quizAnswers === "object" && !Array.isArray(s.quizAnswers)) {
+      VALID_QUIZ_KEYS.forEach(function (k) {
+        if (typeof s.quizAnswers[k] === "string" && s.quizAnswers[k]) cleanQuiz[k] = s.quizAnswers[k];
+      });
+    }
+    s.quizAnswers = cleanQuiz;
+
+    s.cancelDodges = nonNegInt(s.cancelDodges);
+    s.signed = !!s.signed;
+    s.spins = nonNegInt(s.spins);
+    s.jackpotHit = !!s.jackpotHit;
+    s.lastReels = Array.isArray(s.lastReels) && s.lastReels.length === 3 && s.lastReels.every(function (x) { return typeof x === "string" && x.length > 0; })
+      ? s.lastReels.slice(0, 3) : null;
+    s.lastSpinReview = typeof s.lastSpinReview === "string" ? s.lastSpinReview : "";
+    s.corkPopped = !!s.corkPopped;
+    s.sparksLaunched = nonNegInt(s.sparksLaunched);
+    s.letterOpened = !!s.letterOpened;
+    s.secretsFound = dedupeWhitelist(s.secretsFound, VALID_SECRETS);
+    s.vouchers = dedupeWhitelist(s.vouchers, VALID_VOUCHERS, 3);
+    s.customVoucherText = typeof s.customVoucherText === "string" ? s.customVoucherText : "";
+    s.rating = s.rating === 5 ? 5 : null;
+    s.ratingAttempts = nonNegInt(s.ratingAttempts);
+    s.ratingMsg = typeof s.ratingMsg === "string" ? s.ratingMsg : "";
+    s.deckCategory = typeof s.deckCategory === "string" && VALID_DECK_CATS.indexOf(s.deckCategory) !== -1
+      ? s.deckCategory : "smile";
+
+    var cleanSeen = { smile: [], flirty: [], deep: [] };
+    if (s.deckSeen && typeof s.deckSeen === "object" && !Array.isArray(s.deckSeen)) {
+      VALID_DECK_CATS.forEach(function (k) {
+        if (Array.isArray(s.deckSeen[k])) {
+          var seenOut = [];
+          for (var i = 0; i < s.deckSeen[k].length; i++) {
+            var idx = s.deckSeen[k][i];
+            if (typeof idx === "number" && isFinite(idx) && Math.floor(idx) === idx && idx >= 0 && idx < 12 && seenOut.indexOf(idx) === -1) {
+              seenOut.push(idx);
+            }
+          }
+          cleanSeen[k] = seenOut;
+        }
+      });
+    }
+    s.deckSeen = cleanSeen;
     return s;
   }
 
@@ -2160,6 +2227,7 @@ textarea.suite-input{
   /* ---------- Router ---------- */
   var onEnter = {};
   var onLeave = {};
+  var resetHooks = [];
 
   function renderSteps() {
     var ol = $("steps");
@@ -2209,6 +2277,7 @@ textarea.suite-input{
   function resetAll() {
     if (onLeave[S.step]) onLeave[S.step]();
     S = fresh();
+    resetHooks.forEach(function (fn) { fn(); });
     save();
     go("lobby");
   }
@@ -2445,7 +2514,9 @@ textarea.suite-input{
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
-    var ctx = canvas.getContext("2d");
+    canvas.dataset.cssW = String(w);
+    canvas.dataset.cssH = String(h);
+    var ctx = canvas.getContext("2d", { willReadFrequently: true });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "source-over";
 
@@ -2481,6 +2552,31 @@ textarea.suite-input{
     ctx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
     ctx.fillStyle = "rgba(27,18,21,0.58)";
     ctx.fillText("Rub foil with finger or cursor", w / 2, h / 2 + 12);
+  }
+
+  function resizeFoilPreservingScratches(canvas, id) {
+    var rect = canvas.parentElement.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    if (canvas.dataset.cssW === String(w) && canvas.dataset.cssH === String(h) && canvas.width > 0) {
+      return;
+    }
+    var snap = null;
+    if (canvas.width > 0 && canvas.height > 0) {
+      snap = document.createElement("canvas");
+      snap.width = canvas.width;
+      snap.height = canvas.height;
+      snap.getContext("2d").drawImage(canvas, 0, 0);
+    }
+    paintFoil(canvas, id);
+    if (snap) {
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(snap, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
   }
 
   function clearedRatio(canvas) {
@@ -2529,7 +2625,8 @@ textarea.suite-input{
     var canvas = document.querySelector("canvas[data-foil='" + id + "']");
     if (!canvas) return;
     if (S.scratched.indexOf(id) === -1) {
-      paintFoil(canvas, id);
+      if (canvas.width > 0 && canvas.dataset.cssW) resizeFoilPreservingScratches(canvas, id);
+      else paintFoil(canvas, id);
     } else if (canvas.width === 0 || canvas.height === 0) {
       var rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = Math.max(1, Math.round(rect.width));
@@ -2544,7 +2641,7 @@ textarea.suite-input{
       return { x: e.clientX - r.left, y: e.clientY - r.top };
     }
     function eraseLine(a, b) {
-      var ctx = canvas.getContext("2d");
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
       var dpr = canvas.width / Math.max(1, canvas.getBoundingClientRect().width);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = "destination-out";
@@ -2596,15 +2693,25 @@ textarea.suite-input{
     });
   });
 
+  function closeSecurityModal(restoreFocus) {
+    if ($("securityModal").hidden) return;
+    $("securityModal").hidden = true;
+    document.body.style.overflow = "";
+    if (restoreFocus && $("refaieBtn") && !$("s-vault").hidden) {
+      $("refaieBtn").focus();
+    }
+  }
+
   function openSecurityModal() {
     var elapsed = Math.max(0.1, +((performance.now() - vaultEnteredAt) / 1000).toFixed(1));
-    if (!S.refaieClicked) {
+    if (!S.refaieClicked || S.refaieTimeSec === null) {
       S.refaieClicked = true;
       S.refaieTimeSec = elapsed;
       save();
     }
-    var speedNote = S.refaieTimeSec < 5 ? "New hotel record." : S.refaieTimeSec < 15 ? "Zero hesitation." : "Tried to act patient, still folded.";
-    $("secTime").textContent = S.refaieTimeSec.toFixed(1) + " seconds. " + speedNote;
+    var sec = Number(S.refaieTimeSec || 0);
+    var speedNote = sec < 5 ? "New hotel record." : sec < 15 ? "Zero hesitation." : "Tried to act patient, still folded.";
+    $("secTime").textContent = sec.toFixed(1) + " seconds. " + speedNote;
     $("secExcuseBtn").hidden = !!S.refaieExcuseTried;
     $("secNote").textContent = S.refaieExcuseTried ? "Nobody accidentally opens a classified رفاعي file, Lily. Own it." : "";
 
@@ -2629,9 +2736,29 @@ textarea.suite-input{
     $("secGuiltyBtn").focus();
   });
   $("secGuiltyBtn").addEventListener("click", function () {
-    $("securityModal").hidden = true;
-    document.body.style.overflow = "";
+    closeSecurityModal(true);
     SFX.play("click");
+  });
+  $("securityModal").addEventListener("click", function (e) {
+    if (e.target === $("securityModal")) {
+      closeSecurityModal(true);
+      SFX.play("click");
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if ($("securityModal").hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSecurityModal(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      var btns = [$("secGuiltyBtn")];
+      if (!$("secExcuseBtn").hidden) btns.push($("secExcuseBtn"));
+      var first = btns[0], last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
   $("toContractBtn").addEventListener("click", function () {
     if (S.scratched.length < 3) return;
@@ -2648,13 +2775,21 @@ textarea.suite-input{
     // Also size synchronously so immediate checks see non-zero canvas right after enter
     SCRATCH_IDS.forEach(initFoil);
   };
+  onLeave.vault = function () { closeSecurityModal(false); };
+  resetHooks.push(function () {
+    closeSecurityModal(false);
+    SCRATCH_IDS.forEach(function (id) {
+      var c = document.querySelector("canvas[data-foil='" + id + "']");
+      if (c) { c.dataset.cssW = ""; c.dataset.cssH = ""; c.width = 0; c.height = 0; }
+    });
+  });
 
   window.addEventListener("resize", function () {
     if (S.step === "vault") {
       SCRATCH_IDS.forEach(function (id) {
         if (S.scratched.indexOf(id) === -1) {
           var c = document.querySelector("canvas[data-foil='" + id + "']");
-          if (c) paintFoil(c, id);
+          if (c) resizeFoilPreservingScratches(c, id);
         }
       });
     }
@@ -2902,12 +3037,15 @@ textarea.suite-input{
     }
   }
 
+  var contractSignUnlocked = false;
+
   $("contractNextQBtn").addEventListener("click", function () {
     SFX.play("click");
     if (contractQIdx < CONTRACT_QS.length - 1) {
       contractQIdx++;
       renderContract();
     } else {
+      contractSignUnlocked = true;
       $("signBox").hidden = false;
       $("contractNextQBtn").hidden = true;
       sizeAndRedrawSig();
@@ -3088,8 +3226,10 @@ textarea.suite-input{
   function renderContract() {
     var locked = S.finalInnocence !== null;
     if (locked) {
-      $("innocenceRange").value = String(S.finalInnocence);
-      updateInnocenceReadout(S.finalInnocence);
+      if (!springRaf) {
+        $("innocenceRange").value = String(S.finalInnocence);
+        updateInnocenceReadout(S.finalInnocence);
+      }
       $("innocenceRange").disabled = true;
       $("lockInnocenceBtn").hidden = true;
       if ($("innocenceBadge").hidden) {
@@ -3115,7 +3255,10 @@ textarea.suite-input{
     }
 
     var allAnswered = Object.keys(S.quizAnswers).length >= CONTRACT_QS.length;
-    if (allAnswered && S.signed) {
+    if (!allAnswered) {
+      contractSignUnlocked = false;
+      $("signBox").hidden = true;
+    } else if (S.signed || contractSignUnlocked) {
       $("signBox").hidden = false;
     }
     if (!$("signBox").hidden) {
@@ -3132,7 +3275,23 @@ textarea.suite-input{
     contractQIdx = Math.min(Object.keys(S.quizAnswers).length, CONTRACT_QS.length - 1);
     renderContract();
   };
-  onLeave.contract = ecgStop;
+  onLeave.contract = function () {
+    ecgStop();
+    if (springRaf) { cancelAnimationFrame(springRaf); springRaf = 0; }
+  };
+  resetHooks.push(function () {
+    contractSignUnlocked = false;
+    contractQIdx = 0;
+    if (springRaf) { cancelAnimationFrame(springRaf); springRaf = 0; }
+    ecg.bpm = 78; ecg.hot = false; ecg.pts = [];
+    $("ecgBpm").textContent = "78 BPM · Steady";
+    $("ecgBpm").classList.remove("hot");
+    $("innocenceRange").value = "50";
+    $("innocenceMsg").textContent = "";
+    $("innocenceBadge").hidden = true;
+    $("signBox").hidden = true;
+    $("cancelMsg").textContent = "";
+  });
 
   window.addEventListener("resize", function () {
     if (S.step === "contract") {
@@ -3147,7 +3306,17 @@ textarea.suite-input{
   /* ---------- CELEBRATION FX ENGINE ---------- */
   var FX = (function () {
     var cols = ["#f2c15a", "#c8963e", "#e8788a", "#a81d34", "#fffdf8", "#157a5a"];
+    var fxRaf = 0;
+    function stop() {
+      if (fxRaf) cancelAnimationFrame(fxRaf);
+      fxRaf = 0;
+      var c = $("fxCanvas");
+      if (c && c.width && c.height) {
+        c.getContext("2d").clearRect(0, 0, c.width, c.height);
+      }
+    }
     function setup() {
+      stop();
       var c = $("fxCanvas");
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var W = window.innerWidth, H = window.innerHeight;
@@ -3194,8 +3363,8 @@ textarea.suite-input{
           ctx.restore();
         });
         ctx.globalAlpha = 1;
-        if (el < 3100) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, W, H);
+        if (el < 3100) fxRaf = requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, W, H); fxRaf = 0; }
       })(start);
     }
 
@@ -3257,12 +3426,12 @@ textarea.suite-input{
           ctx.globalAlpha = 1;
           return true;
         });
-        if (el < duration || rockets.length || sparks.length) requestAnimationFrame(frame);
-        else ctx.clearRect(0, 0, W, H);
+        if (el < duration || rockets.length || sparks.length) fxRaf = requestAnimationFrame(frame);
+        else { ctx.clearRect(0, 0, W, H); fxRaf = 0; }
       })(start);
     }
 
-    return { confetti: confetti, fireworks: fireworks };
+    return { confetti: confetti, fireworks: fireworks, stop: stop };
   })();
 
   /* ---------- ROOM 3: THE MIDNIGHT JACKPOT ---------- */
@@ -3271,6 +3440,8 @@ textarea.suite-input{
     ["Zero Phones", "Tarek Spots Badly", "Winner Buys Dinner", "No Rules After Dark", "Season 2"],
     ["Midnight Rooftop", "رفاعي Cameo", "Bad Decisions", "Zero Sleep", "Stay Till Sunrise"]
   ];
+  var DEFAULT_REELS = ["Sunrise Hike", "Zero Phones", "Midnight Rooftop"];
+  var DEFAULT_SPIN_REVIEW = "Pull the lever, Lily. Three spins to unlock 23:59.";
   var CURATED_SPINS = [
     {
       vals: ["Heavy Gym PR", "Tarek Spots Badly", "Bad Decisions"],
@@ -3292,6 +3463,18 @@ textarea.suite-input{
     "Management approves this itinerary with zero hesitation."
   ];
   var spinning = false;
+  var jackpotIntervals = [];
+  var jackpotTimeouts = [];
+
+  function cancelJackpotTimers() {
+    jackpotIntervals.forEach(clearInterval);
+    jackpotTimeouts.forEach(clearTimeout);
+    jackpotIntervals = [];
+    jackpotTimeouts = [];
+    spinning = false;
+    $("spinBtn").disabled = false;
+    ["reel0", "reel1", "reel2"].forEach(function (id) { $(id).classList.remove("spinning"); });
+  }
 
   function setReelText(el, val) {
     el.textContent = "";
@@ -3306,23 +3489,25 @@ textarea.suite-input{
     }
   }
 
+  function isJackpotTrio(vals) {
+    return Array.isArray(vals) && vals[0] === "Special Night" && vals[1] === "Season 2" && vals[2] === "Stay Till Sunrise";
+  }
+
   function renderJackpot() {
     var s = S.spins;
     $("spinCount").textContent = S.jackpotHit ? "Jackpot Hit · " + s + " spins" : "Spin " + Math.min(s, 3) + " of 3";
     $("toMidnightBtn").hidden = !S.jackpotHit;
     $("slotShell").classList.toggle("jackpot", !!S.jackpotHit);
-    $("slotBadge").textContent = S.jackpotHit ? "JACKPOT" : spinning ? "Spinning..." : "Ready";
+    $("slotBadge").textContent = spinning ? "Spinning..." : S.jackpotHit ? "JACKPOT" : "Ready";
     $("spinBtn").textContent = S.jackpotHit ? "Spin again for fun" : "Pull for 2027";
-    if (S.jackpotHit) {
-      setReelText($("reel0"), "Special Night");
-      setReelText($("reel1"), "Season 2");
-      setReelText($("reel2"), "Stay Till Sunrise");
-      ["reel0", "reel1", "reel2"].forEach(function (id) { $(id).classList.add("gold-hit"); });
-      $("spinReviewBox").classList.add("hit");
-      if ($("spinReview").textContent.indexOf("Pull the lever") !== -1) {
-        $("spinReview").textContent = CURATED_SPINS[2].review;
-      }
-    }
+    var displayReels = S.lastReels || (S.jackpotHit ? CURATED_SPINS[2].vals : DEFAULT_REELS);
+    var goldNow = isJackpotTrio(displayReels);
+    setReelText($("reel0"), displayReels[0]);
+    setReelText($("reel1"), displayReels[1]);
+    setReelText($("reel2"), displayReels[2]);
+    ["reel0", "reel1", "reel2"].forEach(function (id) { $(id).classList.toggle("gold-hit", goldNow); });
+    $("spinReviewBox").classList.toggle("hit", goldNow);
+    $("spinReview").textContent = S.lastSpinReview || (S.jackpotHit ? CURATED_SPINS[2].review : DEFAULT_SPIN_REVIEW);
   }
 
   function spinReels() {
@@ -3331,23 +3516,29 @@ textarea.suite-input{
     $("spinBtn").disabled = true;
     $("slotBadge").textContent = "Spinning...";
     var nextSpinNum = S.spins + 1;
-    var target = nextSpinNum <= 3
-      ? CURATED_SPINS[nextSpinNum - 1]
-      : {
-          vals: [
-            REELS[0][Math.floor(Math.random() * REELS[0].length)],
-            REELS[1][Math.floor(Math.random() * REELS[1].length)],
-            REELS[2][Math.floor(Math.random() * REELS[2].length)]
-          ],
-          review: EXTRA_REVIEWS[nextSpinNum % EXTRA_REVIEWS.length],
-          jackpot: false
-        };
+    var target;
+    if (nextSpinNum <= 3) {
+      target = CURATED_SPINS[nextSpinNum - 1];
+    } else {
+      var bonusVals = [
+        REELS[0][Math.floor(Math.random() * REELS[0].length)],
+        REELS[1][Math.floor(Math.random() * REELS[1].length)],
+        REELS[2][Math.floor(Math.random() * REELS[2].length)]
+      ];
+      // Ensure bonus spin shows a fresh combo rather than immediately repeating exact jackpot
+      if (isJackpotTrio(bonusVals)) bonusVals[0] = REELS[0][0];
+      target = {
+        vals: bonusVals,
+        review: EXTRA_REVIEWS[nextSpinNum % EXTRA_REVIEWS.length],
+        jackpot: false
+      };
+    }
 
     var stops = reduce ? [60, 120, 180] : [520, 820, 1140];
     var els = [$("reel0"), $("reel1"), $("reel2")];
     els.forEach(function (el) { el.classList.remove("gold-hit"); el.classList.add("spinning"); });
 
-    var timers = [0, 1, 2].map(function (idx) {
+    jackpotIntervals = [0, 1, 2].map(function (idx) {
       return setInterval(function () {
         var arr = REELS[idx];
         setReelText(els[idx], arr[Math.floor(Math.random() * arr.length)]);
@@ -3355,22 +3546,21 @@ textarea.suite-input{
       }, reduce ? 35 : 75);
     });
 
-    stops.forEach(function (ms, idx) {
-      setTimeout(function () {
-        clearInterval(timers[idx]);
+    jackpotTimeouts = stops.map(function (ms, idx) {
+      return setTimeout(function () {
+        clearInterval(jackpotIntervals[idx]);
         els[idx].classList.remove("spinning");
         setReelText(els[idx], target.vals[idx]);
         SFX.play(target.jackpot ? "chime" : "tick");
         if (idx === 2) {
           S.spins = nextSpinNum;
+          S.lastReels = target.vals.slice();
+          S.lastSpinReview = target.review;
           if (target.jackpot) S.jackpotHit = true;
           save();
-          $("spinReview").textContent = target.review;
-          $("spinReviewBox").classList.toggle("hit", !!target.jackpot);
-          if (target.jackpot) {
-            els.forEach(function (el) { el.classList.add("gold-hit"); });
-            FX.confetti(85);
-          }
+          if (target.jackpot) FX.confetti(85);
+          jackpotIntervals = [];
+          jackpotTimeouts = [];
           spinning = false;
           $("spinBtn").disabled = false;
           renderJackpot();
@@ -3385,11 +3575,23 @@ textarea.suite-input{
     go("countdown");
   });
   onEnter.jackpot = renderJackpot;
+  onLeave.jackpot = cancelJackpotTimers;
+  resetHooks.push(cancelJackpotTimers);
 
   /* ---------- ROOM 4: 23:59 CHAMPAGNE POP ---------- */
   var corkPressure = 0;
   var corkDragY = null;
   var corkPopping = false;
+  var corkTimer = 0;
+
+  function cancelCountdownPop() {
+    if (corkTimer) { clearTimeout(corkTimer); corkTimer = 0; }
+    corkPopping = false;
+    corkDragY = null;
+    $("yearBurst").hidden = true;
+    $("nightCurtain").classList.remove("show");
+    $("bottleWrap").classList.remove("tremble");
+  }
 
   function setCorkPressure(p) {
     corkPressure = Math.max(0, Math.min(100, p));
@@ -3423,7 +3625,8 @@ textarea.suite-input{
       FX.fireworks(4600);
     }
 
-    setTimeout(function () {
+    corkTimer = setTimeout(function () {
+      corkTimer = 0;
       burst.hidden = true;
       corkPopping = false;
       go("suite");
@@ -3462,13 +3665,20 @@ textarea.suite-input{
   $("corkFallbackBtn").addEventListener("click", triggerCorkPop);
 
   onEnter.countdown = function () {
-    corkPopping = false;
-    corkDragY = null;
+    cancelCountdownPop();
     $("clockReadout").textContent = "23:59:59";
     $("corkFallbackBtn").disabled = false;
     $("corkHandle").disabled = false;
     setCorkPressure(0);
   };
+  onLeave.countdown = function () {
+    cancelCountdownPop();
+    FX.stop();
+  };
+  resetHooks.push(function () {
+    cancelCountdownPop();
+    FX.stop();
+  });
 
   /* ---------- ROOM 5: SUITE 2027 UNLOCKED ---------- */
   var SKY_WISHES = [
@@ -3556,6 +3766,7 @@ textarea.suite-input{
       fallbackEl.value = text;
       fallbackEl.focus();
       fallbackEl.select();
+      try { fallbackEl.setSelectionRange(0, text.length); } catch (e) {}
       statusEl.textContent = "Copy it from the box below and send it to " + CONFIG.FROM + ".";
     }
     try {
@@ -3681,9 +3892,11 @@ textarea.suite-input{
     $("skyCounter").textContent = "Sparks launched: " + S.sparksLaunched + " · " + skyMilestone(S.sparksLaunched);
     renderDossier();
   }
-  $("skyBox").addEventListener("pointerdown", function (e) {
+  $("skyBox").addEventListener("click", function (e) {
     var r = $("skyBox").getBoundingClientRect();
-    triggerSkySpark(e.clientX - r.left, e.clientY - r.top);
+    var x = e.clientX ? e.clientX - r.left : r.width / 2;
+    var y = e.clientY ? e.clientY - r.top : r.height * 0.35;
+    triggerSkySpark(x, y);
   });
   $("skyBox").addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " ") return;
@@ -3729,8 +3942,9 @@ textarea.suite-input{
 
   /* Guest Dossier */
   function buildVerdict() {
+    var sec = Number(S.refaieTimeSec || 0).toFixed(1);
     if (S.refaieClicked && S.innocenceAttempts > 0) {
-      return "Tried to act innocent on the slider after clicking the رفاعي file in " + S.refaieTimeSec.toFixed(1) + "s. Iconic contradiction.";
+      return "Tried to act innocent on the slider after clicking the رفاعي file in " + sec + "s. Iconic contradiction.";
     }
     if (S.refaieClicked && S.finalInnocence >= 95) {
       return "Zero pretense, clicked رفاعي immediately, locked in " + S.finalInnocence + "%. Unmatched energy.";
@@ -3771,6 +3985,10 @@ textarea.suite-input{
   function voucherById(id) {
     return VOUCHERS.filter(function (v) { return v.id === id; })[0];
   }
+  function invalidatePassCopy() {
+    $("passFallback").hidden = true;
+    $("copyPassStatus").textContent = "";
+  }
   function renderVouchers() {
     var grid = $("voucherGrid");
     grid.innerHTML = "";
@@ -3809,6 +4027,7 @@ textarea.suite-input{
           $("voucherLimitMsg").textContent = "";
           SFX.play("chime");
         }
+        invalidatePassCopy();
         save();
         renderSuiteSelections();
       });
@@ -3822,6 +4041,7 @@ textarea.suite-input{
   }
   $("customVoucherInput").addEventListener("input", function () {
     S.customVoucherText = $("customVoucherInput").value;
+    invalidatePassCopy();
     save();
   });
 
@@ -4031,6 +4251,17 @@ textarea.suite-input{
     badgeTaps = 0;
     suiteSealTaps = 0;
     deckQueues = { smile: [], flirty: [], deep: [] };
+    sky.rockets = [];
+    sky.sparks = [];
+    $("skyWish").textContent = "";
+    $("voucherLimitMsg").textContent = "";
+    $("customVoucherInput").value = "";
+    $("passFallback").value = "";
+    $("passFallback").hidden = true;
+    $("copyPassStatus").textContent = "";
+    $("cardCopyFallback").value = "";
+    $("cardCopyFallback").hidden = true;
+    $("copyCardStatus").textContent = "";
     resetAll();
   });
 
@@ -4044,7 +4275,8 @@ textarea.suite-input{
     renderLetter();
     renderDossier();
     renderSuiteSelections();
-    drawCardFor(S.deckCategory || "smile", true);
+    var validCat = DECK_CARDS[S.deckCategory] ? S.deckCategory : "smile";
+    drawCardFor(validCat, true);
     requestAnimationFrame(skySetup);
     skySetup();
   };
