@@ -2782,7 +2782,7 @@ textarea.suite-input{
       save();
     }
     var sec = Number(S.refaieTimeSec || 0);
-    var speedNote = sec < 5 ? "New hotel record." : sec < 15 ? "Zero hesitation." : "Tried to act patient, still folded.";
+    var speedNote = sec < 15 ? "Zero hesitation." : "Tried to act patient, still folded.";
     $("secTime").textContent = sec.toFixed(1) + " seconds. " + speedNote;
     $("secExcuseBtn").hidden = !!S.refaieExcuseTried;
     $("secNote").textContent = S.refaieExcuseTried ? "Nobody accidentally opens a classified رفاعي file, Lily. Own it." : "";
