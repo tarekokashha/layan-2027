@@ -653,6 +653,177 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
 }
 .warn-msg{min-height:1.4em;font-weight:600;color:var(--crimson);font-size:14px}
 
+/* Room 2: 2027 Renewal Contract */
+.sub-card{
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  padding:16px 14px;
+  background:var(--card-warm);
+  display:grid;
+  gap:12px;
+  animation:folioIn .32s ease both;
+}
+.sub-card.wobble{animation:wobble .38s ease}
+@keyframes wobble{
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(3px)}
+}
+.slider-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+}
+.slider-big{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:40px;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.range-input{
+  width:100%;
+  accent-color:var(--crimson);
+  height:32px;
+  cursor:pointer;
+}
+.range-ends{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.verdict-pill{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:6px;
+  display:inline-block;
+  width:fit-content;
+}
+.verdict-pill.bad{background:var(--crimson-soft);color:var(--crimson);border:1px solid var(--crimson)}
+.verdict-pill.ok{background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald)}
+
+/* Chemistry ECG monitor */
+.ecg-box{
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  overflow:hidden;
+  background:var(--night);
+}
+.ecg-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-bottom:1px solid rgba(200,150,62,.3);
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+}
+.ecg-bpm{color:var(--amber)}
+.ecg-bpm.hot{color:var(--blush)}
+#ecgCanvas{
+  display:block;
+  width:100%;
+  height:82px;
+  background-color:var(--night);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(200,150,62,.12) 19px 20px),
+    repeating-linear-gradient(90deg, transparent 0 19px, rgba(200,150,62,.12) 19px 20px);
+}
+.opt-list{display:grid;gap:9px}
+.opt-btn{
+  text-align:left;
+  font:inherit;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.35;
+  color:var(--ink);
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  padding:12px 14px;
+  min-height:48px;
+  cursor:pointer;
+  transition:background-color .14s, transform .1s, box-shadow .14s;
+}
+.opt-btn:hover:not(:disabled){background:var(--gold-pale)}
+.opt-btn[aria-pressed="true"]{
+  background:var(--gold-soft);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.opt-btn:disabled{cursor:default}
+.opt-btn:disabled:not([aria-pressed="true"]){opacity:.42}
+.host-note{
+  background:var(--gold-pale);
+  border:1.5px solid var(--gold);
+  border-radius:9px;
+  padding:12px 14px;
+  display:grid;
+  gap:4px;
+  animation:folioIn .25s ease both;
+}
+
+/* Signature pad & dodge zone */
+.sig-wrap{
+  position:relative;
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  background:var(--card);
+  overflow:hidden;
+}
+#sigCanvas{
+  display:block;
+  width:100%;
+  height:126px;
+  touch-action:none;
+  cursor:crosshair;
+}
+.sig-line{
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:26px;
+  border-bottom:1.5px dashed var(--rule);
+  pointer-events:none;
+}
+.sig-x{
+  position:absolute;
+  left:16px;
+  bottom:30px;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:700;
+  font-size:18px;
+  color:var(--gold);
+  pointer-events:none;
+}
+.dodge-zone{
+  position:relative;
+  min-height:118px;
+}
+.dodge-zone .btn{position:absolute;top:4px}
+#renewBtn{left:0;z-index:2}
+#cancelContractBtn{
+  z-index:1;
+  transition:left .2s ease, top .2s ease;
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -808,8 +979,86 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
     </div>
   </section>
 
-  <!-- ROOM 2: THE 2027 RENEWAL CONTRACT (Task 3) -->
-  <section class="folio" id="s-contract" hidden></section>
+  <!-- ROOM 2: THE 2027 RENEWAL CONTRACT -->
+  <section class="folio" id="s-contract" hidden aria-labelledby="contractHeading">
+    <div class="folio-head">
+      <span>2027 Renewal Agreement</span>
+      <span>Clause 03</span>
+    </div>
+    <div class="folio-body">
+      <div>
+        <p class="eyebrow">Step 03 · Honest Calibration</p>
+        <h2 id="contractHeading" style="margin-top:4px">Before we renew for 2027, let's be honest.</h2>
+        <p class="fine" style="margin-top:6px">No pretending to be strictly wholesome gym buddies. Management checks the numbers.</p>
+      </div>
+
+      <!-- Part A: Spring-physics innocence slider -->
+      <div class="sub-card" id="innocenceBox">
+        <p class="eyebrow">Part A · Status Calibration</p>
+        <h3>How innocent are we, honestly?</h3>
+        <div class="slider-top">
+          <span class="slider-big" id="innocenceReadout">50%</span>
+          <span class="eyebrow" id="innocenceTag">Lying with a straight face</span>
+        </div>
+        <label for="innocenceRange" class="sr">Honesty scale from strictly gym buddies to zero chill</label>
+        <input type="range" class="range-input" id="innocenceRange" min="0" max="100" value="50">
+        <div class="range-ends">
+          <span>0% · Strictly Gym Buddies</span>
+          <span>100% · Zero Chill</span>
+        </div>
+        <p class="warn-msg" id="innocenceMsg" aria-live="polite"></p>
+        <span class="verdict-pill bad" id="innocenceBadge" hidden></span>
+        <div class="actions">
+          <button type="button" class="btn" id="lockInnocenceBtn">Lock it in</button>
+        </div>
+      </div>
+
+      <!-- Part B: Live Chemistry ECG + 3 Questions -->
+      <div class="sub-card" id="ecgBox" hidden>
+        <div class="slider-top">
+          <p class="eyebrow">Part B · Chemistry Check</p>
+          <span class="eyebrow" id="contractQNum">1 of 3</span>
+        </div>
+        <div class="ecg-box">
+          <div class="ecg-head">
+            <span>Chemistry Pulse Monitor</span>
+            <span class="ecg-bpm" id="ecgBpm">78 BPM · Steady</span>
+          </div>
+          <canvas id="ecgCanvas" aria-hidden="true"></canvas>
+        </div>
+        <h3 id="contractQ"></h3>
+        <div class="opt-list" id="contractOpts"></div>
+        <div class="host-note" id="contractHostNote" hidden>
+          <p class="eyebrow" style="color:var(--gold-deep)">Host Note</p>
+          <p id="contractHostText"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="contractNextQBtn" hidden>Next question &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Part C: Signature Pad & Dodging Cancel -->
+      <div class="sub-card" id="signBox" hidden>
+        <p class="eyebrow">Part C · Official Renewal Signature</p>
+        <h3>Sign for Suite 2027, Lily.</h3>
+        <p class="fine">Draw your signature below (or tap the gold seal) to make our 2027 renewal official.</p>
+        <div class="sig-wrap">
+          <canvas id="sigCanvas" aria-label="Draw your signature"></canvas>
+          <span class="sig-x" aria-hidden="true">&times;</span>
+          <span class="sig-line" aria-hidden="true"></span>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn ghost" id="stampSigBtn" style="padding:10px 14px;min-height:42px;font-size:14.5px">Stamp Lily's Seal</button>
+          <button type="button" class="link-btn" id="clearSigBtn">Clear signature</button>
+        </div>
+        <div class="dodge-zone" id="contractDodgeZone">
+          <button type="button" class="btn" id="renewBtn" disabled>Renew Suite 2027 &rarr;</button>
+          <button type="button" class="btn ghost" id="cancelContractBtn">Cancel &amp; Stay Polite</button>
+        </div>
+        <p class="warn-msg" id="cancelMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
 
   <!-- ROOM 3: THE MIDNIGHT JACKPOT (Task 4) -->
   <section class="folio" id="s-jackpot" hidden></section>
@@ -1543,6 +1792,490 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
           if (c) paintFoil(c, id);
         }
       });
+    }
+  });
+
+  /* ---------- ROOM 2: THE 2027 RENEWAL CONTRACT ---------- */
+  var CONTRACT_QS = [
+    {
+      id: "recovery",
+      q: "Be honest: after a brutal leg day or long hike, what's the actual recovery plan?",
+      opts: [
+        { id: "sleep", t: "Protein, water, and 8 hours of sleep", note: "Adorable lie. You're still texting me at 1 AM.", bpm: 92, hot: false },
+        { id: "come", t: "Stretch, shower, pretend to be tired, then come over", note: "Statistically accurate. Pulse noticeably elevated.", bpm: 122, hot: true },
+        { id: "cardio", t: "Cardio. The other kind.", note: "Ma'am, this is a five-star hotel. (Approved immediately.)", bpm: 142, hot: true }
+      ]
+    },
+    {
+      id: "sequel",
+      q: "What is the official sequel title to \"Special Night\"?",
+      opts: [
+        { id: "s2", t: "Special Night 2: Still Zero Regrets", note: "Strong franchise potential. Greenlit.", bpm: 118, hot: true },
+        { id: "cut", t: "The Unfiltered Director's Cut", note: "Bold choice. Checking suite availability right now.", bpm: 134, hot: true },
+        { id: "noname", t: "We're not naming it, we're just doing it again", note: "Zero hesitation. Iconic behavior.", bpm: 146, hot: true }
+      ]
+    },
+    {
+      id: "rule1",
+      q: "Rule #1 of our 2027 Renewal Agreement — pick the clause we're locking in:",
+      opts: [
+        { id: "levelup", t: "Keep leveling up, chasing goals, and hyping each other up", note: "Ambitious energy with zero boring labels. Love that.", bpm: 108, hot: false },
+        { id: "norules", t: "Everything is allowed between us — zero awkwardness, zero judgment", note: "Signed in gold ink. Permanently.", bpm: 136, hot: true },
+        { id: "both", t: "Both. Ambitious by day, absolute menace by night.", note: "The exact Lily formula. Locked in for 2027.", bpm: 148, hot: true }
+      ]
+    }
+  ];
+  var CANCEL_LINES = [
+    "Nice try, Lily. Cancel is not on the menu.",
+    "You're already checked into Suite 2027.",
+    "The Cancel button went hiking and never came back."
+  ];
+
+  var contractQIdx = 0;
+  var springRaf = 0;
+  var ecg = { raf: 0, phase: 0, bpm: 78, hot: false, pts: [] };
+  var sigState = { strokes: [], stamped: false, drawing: false, cur: null };
+  var lastCancelDodge = 0;
+
+  function innocenceTag(v) {
+    if (v >= 95) return "Dangerous honesty";
+    if (v >= 70) return "Now we're talking";
+    if (v >= 51) return "Still lowballing";
+    if (v >= 26) return "Lying with a straight face";
+    return "Strictly fictional";
+  }
+  function innocenceLiveRoast(v) {
+    if (v < 25) return "Be serious, Lily. Even the gym dumbbells know that's a lie.";
+    if (v < 50) return "Did we both just forget \"Special Night\"?";
+    if (v < 65) return "The hotel lawyers are laughing at you right now.";
+    if (v >= 95) return "Finally, someone brave enough to tell the truth.";
+    return "";
+  }
+  function wobbleInnocence() {
+    var box = $("innocenceBox");
+    box.classList.remove("wobble");
+    void box.offsetWidth;
+    box.classList.add("wobble");
+  }
+  function updateInnocenceReadout(v) {
+    $("innocenceReadout").textContent = Math.round(v) + "%";
+    $("innocenceTag").textContent = innocenceTag(v);
+  }
+
+  function animateSpringTo96(fromVal) {
+    if (springRaf) cancelAnimationFrame(springRaf);
+    if (reduce) {
+      $("innocenceRange").value = "96";
+      updateInnocenceReadout(96);
+      return;
+    }
+    var start = performance.now();
+    var dur = 360;
+    function step(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var ease = 1 - Math.pow(1 - t, 3);
+      var cur = fromVal + (96 - fromVal) * ease;
+      $("innocenceRange").value = String(Math.round(cur));
+      updateInnocenceReadout(cur);
+      if (t < 1) springRaf = requestAnimationFrame(step);
+      else springRaf = 0;
+    }
+    springRaf = requestAnimationFrame(step);
+  }
+
+  $("innocenceRange").addEventListener("input", function () {
+    if (S.finalInnocence !== null) return;
+    var v = +$("innocenceRange").value;
+    updateInnocenceReadout(v);
+    var roast = innocenceLiveRoast(v);
+    $("innocenceMsg").textContent = roast;
+    if (v < 65) wobbleInnocence();
+  });
+
+  $("lockInnocenceBtn").addEventListener("click", function () {
+    if (S.finalInnocence !== null) return;
+    var v = +$("innocenceRange").value;
+    if (v < 70) {
+      S.innocenceAttempts++;
+      S.finalInnocence = 96;
+      save();
+      SFX.play("alarm");
+      wobbleInnocence();
+      animateSpringTo96(v);
+      $("innocenceRange").disabled = true;
+      $("lockInnocenceBtn").hidden = true;
+      $("innocenceBadge").textContent = "Claim Rejected";
+      $("innocenceBadge").className = "verdict-pill bad";
+      $("innocenceBadge").hidden = false;
+      $("innocenceMsg").textContent = "Auto-corrected to 96% for legal accuracy.";
+    } else {
+      S.finalInnocence = v;
+      save();
+      SFX.play("chime");
+      $("innocenceRange").disabled = true;
+      $("lockInnocenceBtn").hidden = true;
+      $("innocenceBadge").textContent = v >= 95 ? "Iconic Honesty" : "Accepted";
+      $("innocenceBadge").className = "verdict-pill ok";
+      $("innocenceBadge").hidden = false;
+      $("innocenceMsg").textContent = v >= 95
+        ? v + "%. Finally, someone honest in this suite. Respect."
+        : v + "%. Close enough. We'll accept that.";
+    }
+    renderContract();
+  });
+
+  /* ECG Canvas */
+  function ecgShape(p) {
+    // Classic P-QRS-T cardiac wave across phase 0..1
+    if (p > 0.12 && p < 0.20) return -0.14 * Math.sin(((p - 0.12) / 0.08) * Math.PI);
+    if (p > 0.24 && p < 0.27) return 0.18;
+    if (p >= 0.27 && p < 0.31) return -0.95 * Math.sin(((p - 0.27) / 0.04) * Math.PI);
+    if (p >= 0.31 && p < 0.35) return 0.35 * Math.sin(((p - 0.31) / 0.04) * Math.PI);
+    if (p > 0.44 && p < 0.56) return -0.24 * Math.sin(((p - 0.44) / 0.12) * Math.PI);
+    if (ecg.hot && p > 0.62 && p < 0.66) return -0.58 * Math.sin(((p - 0.62) / 0.04) * Math.PI);
+    return (Math.random() - 0.5) * 0.03;
+  }
+
+  function sizeEcg() {
+    var c = $("ecgCanvas");
+    if (!c) return null;
+    var w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return null;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+    }
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function ecgFrame() {
+    var info = sizeEcg();
+    if (info) {
+      var ctx = info.ctx, w = info.w, h = info.h;
+      var n = Math.ceil(w / 2.5);
+      var speed = ecg.bpm / 4200;
+      ecg.phase = (ecg.phase + speed) % 1;
+      ecg.pts.push(ecgShape(ecg.phase));
+      while (ecg.pts.length > n) ecg.pts.shift();
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = 2.1;
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = ecg.hot ? "#e8788a" : "#f2c15a";
+      ctx.beginPath();
+      var off = n - ecg.pts.length;
+      for (var i = 0; i < ecg.pts.length; i++) {
+        var x = (off + i) * 2.5;
+        var y = h * 0.56 + ecg.pts[i] * (h * 0.42);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    if (!reduce && S.step === "contract" && !$("ecgBox").hidden) {
+      ecg.raf = requestAnimationFrame(ecgFrame);
+    } else {
+      ecg.raf = 0;
+    }
+  }
+
+  function ecgStart() {
+    sizeEcg();
+    if (!ecg.raf) {
+      if (reduce) ecgFrame();
+      else ecg.raf = requestAnimationFrame(ecgFrame);
+    }
+  }
+  function ecgStop() {
+    if (ecg.raf) cancelAnimationFrame(ecg.raf);
+    ecg.raf = 0;
+  }
+
+  function renderContractQuiz() {
+    var answeredCount = Object.keys(S.quizAnswers).length;
+    if (answeredCount >= CONTRACT_QS.length && contractQIdx >= CONTRACT_QS.length) {
+      contractQIdx = CONTRACT_QS.length - 1;
+    }
+    var q = CONTRACT_QS[contractQIdx];
+    var picked = S.quizAnswers[q.id];
+    $("contractQNum").textContent = (contractQIdx + 1) + " of " + CONTRACT_QS.length;
+    $("contractQ").textContent = q.q;
+    var box = $("contractOpts");
+    box.innerHTML = "";
+    q.opts.forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt-btn";
+      b.textContent = o.t;
+      b.setAttribute("aria-pressed", picked === o.id ? "true" : "false");
+      b.disabled = !!picked;
+      b.addEventListener("click", function () {
+        if (S.quizAnswers[q.id]) return;
+        S.quizAnswers[q.id] = o.id;
+        save();
+        ecg.bpm = o.bpm;
+        ecg.hot = o.hot;
+        $("ecgBpm").textContent = o.bpm + " BPM · " + (o.hot ? "Spiking" : "Steady");
+        $("ecgBpm").classList.toggle("hot", o.hot);
+        SFX.play(o.hot ? "chime" : "click");
+        renderContract();
+      });
+      box.appendChild(b);
+    });
+    if (picked) {
+      var chosen = q.opts.filter(function (x) { return x.id === picked; })[0];
+      $("contractHostText").textContent = chosen ? chosen.note : "";
+      $("contractHostNote").hidden = false;
+      var nextBtn = $("contractNextQBtn");
+      var allDone = Object.keys(S.quizAnswers).length >= CONTRACT_QS.length;
+      nextBtn.hidden = allDone && !$("signBox").hidden;
+      nextBtn.textContent = contractQIdx < CONTRACT_QS.length - 1 ? "Next question \u2192" : "Unlock signature line \u2192";
+    } else {
+      $("contractHostNote").hidden = true;
+      $("contractNextQBtn").hidden = true;
+    }
+  }
+
+  $("contractNextQBtn").addEventListener("click", function () {
+    SFX.play("click");
+    if (contractQIdx < CONTRACT_QS.length - 1) {
+      contractQIdx++;
+      renderContract();
+    } else {
+      $("signBox").hidden = false;
+      $("contractNextQBtn").hidden = true;
+      sizeAndRedrawSig();
+      placeCancelBtn(S.cancelDodges > 0);
+      $("signBox").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    }
+  });
+
+  /* Signature Pad */
+  function sizeAndRedrawSig() {
+    var c = $("sigCanvas");
+    if (!c || $("signBox").hidden) return;
+    var r = c.getBoundingClientRect();
+    var w = Math.max(1, Math.round(r.width));
+    var h = Math.max(1, Math.round(r.height));
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    if (sigState.stamped) {
+      ctx.save();
+      ctx.translate(w / 2, h / 2 - 4);
+      ctx.rotate(-0.06);
+      ctx.strokeStyle = "#c8963e";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-96, -26, 192, 52);
+      ctx.fillStyle = "#1b1215";
+      ctx.font = "700 24px 'Aref Ruqaa', serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(CONFIG.NAME_AR + "  ·  " + CONFIG.NICKNAME, 0, -2);
+      ctx.font = "600 9.5px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#9a6c1e";
+      ctx.fillText("VIP SUITE 2027 SEAL", 0, 17);
+      ctx.restore();
+    }
+
+    if (sigState.strokes.length) {
+      ctx.strokeStyle = "#1b1215";
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      sigState.strokes.forEach(function (stroke) {
+        if (!stroke.length) return;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x * w, stroke[0].y * h);
+        for (var i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x * w, stroke[i].y * h);
+        }
+        ctx.stroke();
+      });
+    }
+  }
+
+  (function bindSigCanvas() {
+    var c = $("sigCanvas");
+    function normPt(e) {
+      var r = c.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
+        y: Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+      };
+    }
+    c.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      if (c.setPointerCapture) {
+        try { c.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      sigState.drawing = true;
+      sigState.cur = [normPt(e)];
+      sigState.strokes.push(sigState.cur);
+      if (!S.signed) {
+        S.signed = true;
+        save();
+        $("renewBtn").disabled = false;
+      }
+      sizeAndRedrawSig();
+    });
+    c.addEventListener("pointermove", function (e) {
+      if (!sigState.drawing || !sigState.cur) return;
+      sigState.cur.push(normPt(e));
+      sizeAndRedrawSig();
+    });
+    function endDraw() {
+      sigState.drawing = false;
+      sigState.cur = null;
+    }
+    c.addEventListener("pointerup", endDraw);
+    c.addEventListener("pointercancel", endDraw);
+  })();
+
+  $("clearSigBtn").addEventListener("click", function () {
+    sigState.strokes = [];
+    sigState.stamped = false;
+    S.signed = false;
+    save();
+    $("renewBtn").disabled = true;
+    sizeAndRedrawSig();
+    SFX.play("click");
+  });
+
+  $("stampSigBtn").addEventListener("click", function () {
+    sigState.stamped = true;
+    S.signed = true;
+    save();
+    $("renewBtn").disabled = false;
+    sizeAndRedrawSig();
+    SFX.play("wax");
+  });
+
+  /* Dodging Cancel Button */
+  function placeCancelBtn(random) {
+    var zone = $("contractDodgeZone"), renew = $("renewBtn"), can = $("cancelContractBtn");
+    if (!zone || !can || can.hidden) return;
+    var zw = zone.clientWidth, zh = zone.clientHeight;
+    var cw = can.offsetWidth || 160, ch = can.offsetHeight || 48;
+    var rw = (renew.offsetWidth || 170) + 12, rh = (renew.offsetHeight || 48) + 10;
+    if (!random) {
+      if (zw > rw + cw) {
+        can.style.left = rw + "px";
+        can.style.top = "4px";
+      } else {
+        can.style.left = "0px";
+        can.style.top = (rh + 6) + "px";
+      }
+      return;
+    }
+    for (var t = 0; t < 24; t++) {
+      var x = Math.random() * Math.max(0, zw - cw);
+      var y = Math.random() * Math.max(0, zh - ch);
+      if (x >= rw || y >= rh) {
+        can.style.left = Math.round(x) + "px";
+        can.style.top = Math.round(y) + "px";
+        return;
+      }
+    }
+    can.style.left = Math.max(0, zw - cw) + "px";
+    can.style.top = Math.max(0, zh - ch) + "px";
+  }
+
+  function dodgeCancel() {
+    if (S.cancelDodges >= CANCEL_LINES.length) return;
+    S.cancelDodges++;
+    lastCancelDodge = Date.now();
+    save();
+    SFX.play("tick");
+    $("cancelMsg").textContent = CANCEL_LINES[S.cancelDodges - 1];
+    if (S.cancelDodges >= CANCEL_LINES.length) {
+      $("cancelContractBtn").hidden = true;
+    } else {
+      placeCancelBtn(true);
+    }
+  }
+
+  $("cancelContractBtn").addEventListener("pointerenter", function (e) {
+    if (e.pointerType === "mouse") dodgeCancel();
+  });
+  $("cancelContractBtn").addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" && S.cancelDodges < CANCEL_LINES.length) {
+      e.preventDefault();
+      dodgeCancel();
+    }
+  });
+  $("cancelContractBtn").addEventListener("click", function () {
+    if (Date.now() - lastCancelDodge < 450) return;
+    dodgeCancel();
+  });
+
+  $("renewBtn").addEventListener("click", function () {
+    if (!S.signed) return;
+    SFX.play("chime");
+    go("jackpot");
+  });
+
+  function renderContract() {
+    var locked = S.finalInnocence !== null;
+    if (locked) {
+      $("innocenceRange").value = String(S.finalInnocence);
+      updateInnocenceReadout(S.finalInnocence);
+      $("innocenceRange").disabled = true;
+      $("lockInnocenceBtn").hidden = true;
+      if ($("innocenceBadge").hidden) {
+        $("innocenceBadge").textContent = S.innocenceAttempts ? "Claim Rejected" : "Accepted";
+        $("innocenceBadge").className = "verdict-pill " + (S.innocenceAttempts ? "bad" : "ok");
+        $("innocenceBadge").hidden = false;
+      }
+    } else {
+      $("innocenceRange").disabled = false;
+      $("lockInnocenceBtn").hidden = false;
+      $("innocenceBadge").hidden = true;
+      updateInnocenceReadout(+$("innocenceRange").value);
+    }
+
+    $("ecgBox").hidden = !locked;
+    if (locked) {
+      var ansCount = Object.keys(S.quizAnswers).length;
+      if (ansCount < CONTRACT_QS.length && contractQIdx > ansCount) contractQIdx = ansCount;
+      renderContractQuiz();
+      ecgStart();
+    } else {
+      ecgStop();
+    }
+
+    var allAnswered = Object.keys(S.quizAnswers).length >= CONTRACT_QS.length;
+    if (allAnswered && S.signed) {
+      $("signBox").hidden = false;
+    }
+    if (!$("signBox").hidden) {
+      if (S.signed && !sigState.strokes.length) sigState.stamped = true;
+      $("renewBtn").disabled = !S.signed;
+      $("cancelContractBtn").hidden = S.cancelDodges >= CANCEL_LINES.length;
+      $("cancelMsg").textContent = S.cancelDodges ? CANCEL_LINES[Math.min(S.cancelDodges, CANCEL_LINES.length) - 1] : "";
+      sizeAndRedrawSig();
+      requestAnimationFrame(function () { placeCancelBtn(S.cancelDodges > 0); });
+    }
+  }
+
+  onEnter.contract = function () {
+    contractQIdx = Math.min(Object.keys(S.quizAnswers).length, CONTRACT_QS.length - 1);
+    renderContract();
+  };
+  onLeave.contract = ecgStop;
+
+  window.addEventListener("resize", function () {
+    if (S.step === "contract") {
+      if (!$("ecgBox").hidden) sizeEcg();
+      if (!$("signBox").hidden) {
+        sizeAndRedrawSig();
+        placeCancelBtn(S.cancelDodges > 0);
+      }
     }
   });
 

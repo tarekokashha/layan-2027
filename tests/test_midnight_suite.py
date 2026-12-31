@@ -43,6 +43,11 @@ class MidnightSuiteTestBase(unittest.TestCase):
             reduced_motion="reduce" if reduced_motion else "no-preference",
         )
         page = ctx.new_page()
+        page.set_default_timeout(5000)
+        page.route(
+            "https://fonts.**/*",
+            lambda route: route.fulfill(status=200, body="", content_type="text/css"),
+        )
         errors = []
         page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
         page.on(
@@ -193,6 +198,83 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             # 6. Proceed to Contract
             page.locator("#toContractBtn").click()
             self.assertTrue(page.locator("#s-contract").is_visible())
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+
+    def test_contract_slider_ecg_signature_and_dodge(self):
+        ctx, page, errors = self.new_mobile_page()
+        try:
+            page.goto(self.base_url, wait_until="domcontentloaded")
+            page.evaluate("window.__SUITE__.go('contract');")
+            self.assertTrue(page.locator("#s-contract").is_visible())
+            self.assertFalse(
+                page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            )
+
+            # 1. Low innocence slider bounces to 96 and increments innocenceAttempts
+            page.locator("#innocenceRange").evaluate(
+                "el => { el.value = '20'; el.dispatchEvent(new Event('input', {bubbles:true})); }"
+            )
+            page.locator("#lockInnocenceBtn").click()
+            page.wait_for_timeout(650)
+            st = page.evaluate("window.__SUITE__.state()")
+            self.assertEqual(st["innocenceAttempts"], 1)
+            self.assertEqual(st["finalInnocence"], 96)
+            self.assertEqual(int(page.locator("#innocenceRange").input_value()), 96)
+
+            # 2. Live ECG canvas initializes non-zero and 3 questions complete
+            self.assertTrue(page.locator("#ecgBox").is_visible())
+            dims = page.locator("#ecgCanvas").evaluate("c => ({w: c.width, h: c.height})")
+            self.assertGreater(dims["w"], 0)
+            self.assertGreater(dims["h"], 0)
+
+            for q_idx in range(3):
+                page.locator("#contractOpts button").last.click()
+                self.assertTrue(page.locator("#contractHostNote").is_visible())
+                page.locator("#contractNextQBtn").click()
+
+            st = page.evaluate("window.__SUITE__.state()")
+            self.assertEqual(len(st["quizAnswers"]), 3)
+            self.assertTrue(page.locator("#signBox").is_visible())
+
+            # 3. Cancel button dodges 3 times then hides
+            self.assertTrue(page.locator("#renewBtn").is_disabled())
+            for expected_dodges in (1, 2, 3):
+                page.locator("#cancelContractBtn").dispatch_event("pointerdown")
+                page.wait_for_timeout(60)
+                self.assertEqual(
+                    page.evaluate("window.__SUITE__.state().cancelDodges"),
+                    expected_dodges,
+                )
+            self.assertTrue(page.locator("#cancelContractBtn").is_hidden())
+
+            # 4. Drawing stroke on signature pad enables #renewBtn; clear + stamp fallback works
+            sig = page.locator("#sigCanvas")
+            box = sig.bounding_box()
+            self.assertIsNotNone(box)
+            page.mouse.move(box["x"] + 20, box["y"] + box["height"] / 2)
+            page.mouse.down()
+            page.mouse.move(box["x"] + box["width"] - 20, box["y"] + box["height"] / 2, steps=6)
+            page.mouse.up()
+            self.assertTrue(page.evaluate("window.__SUITE__.state().signed"))
+            self.assertFalse(page.locator("#renewBtn").is_disabled())
+
+            page.locator("#clearSigBtn").click()
+            self.assertFalse(page.evaluate("window.__SUITE__.state().signed"))
+            self.assertTrue(page.locator("#renewBtn").is_disabled())
+
+            page.locator("#stampSigBtn").click()
+            self.assertTrue(page.evaluate("window.__SUITE__.state().signed"))
+            self.assertFalse(page.locator("#renewBtn").is_disabled())
+
+            # 5. Viewport resize doesn't throw or clear signed status
+            page.set_viewport_size({"width": 412, "height": 892})
+            page.wait_for_timeout(120)
+            self.assertTrue(page.evaluate("window.__SUITE__.state().signed"))
+
+            page.locator("#renewBtn").click()
+            self.assertTrue(page.locator("#s-jackpot").is_visible())
             self.assertEqual(errors, [])
         finally:
             ctx.close()
