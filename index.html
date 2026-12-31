@@ -1060,6 +1060,385 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
   100%{transform:scale(1.04);opacity:0}
 }
 
+/* Room 5: Suite 2027 Unlocked */
+.suite-block{
+  display:grid;
+  gap:12px;
+  padding-top:18px;
+  border-top:1.5px dashed var(--rule);
+}
+.seal-btn{
+  cursor:pointer;
+  transition:transform .14s ease;
+}
+.seal-btn.tap{animation:badgeTap .22s ease}
+
+/* Interactive Mountain Sky */
+.sky-box{
+  position:relative;
+  height:230px;
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  background:linear-gradient(180deg, #100b0f 0%, #1d151c 72%, #291c22 100%);
+  overflow:hidden;
+  cursor:crosshair;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+  box-shadow:4px 4px 0 var(--gold);
+}
+.sky-box canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.sky-mountains{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  width:100%;
+  height:72px;
+  pointer-events:none;
+}
+.sky-hint{
+  position:absolute;
+  left:12px;right:12px;top:14px;
+  text-align:center;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:rgba(246,228,188,.8);
+  pointer-events:none;
+}
+.sky-wish{
+  position:absolute;
+  left:14px;right:14px;bottom:14px;
+  text-align:center;
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:600;
+  font-size:16px;
+  color:var(--gold-soft);
+  text-shadow:0 2px 8px rgba(19,14,18,.95);
+  pointer-events:none;
+  min-height:1.4em;
+}
+.sky-counter{
+  font-family:var(--font-mono);
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+  min-height:1.4em;
+}
+
+/* Wax-sealed Heartfelt Letter */
+.wax-envelope{
+  position:relative;
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  width:100%;
+  font:inherit;
+  color:var(--ink);
+  background:var(--gold-pale);
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  padding:106px 16px 20px;
+  cursor:pointer;
+  overflow:hidden;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .12s, box-shadow .12s;
+}
+.wax-envelope:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.wax-flap{
+  position:absolute;
+  left:0;right:0;top:0;
+  height:86px;
+  background:var(--gold-soft);
+  clip-path:polygon(0 0, 100% 0, 50% 100%);
+  border-bottom:1px solid var(--gold);
+}
+.wax-seal{
+  position:absolute;
+  top:62px;left:50%;
+  width:48px;height:48px;
+  margin-left:-24px;
+  border-radius:50%;
+  background:var(--crimson);
+  color:var(--on-ink);
+  display:grid;
+  place-items:center;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:21px;
+  box-shadow:0 3px 0 var(--ink), inset 0 0 0 3px rgba(255,253,248,.22);
+  transition:transform .2s;
+}
+.wax-envelope:hover .wax-seal{transform:scale(1.07)}
+.wax-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:19px;
+  margin-top:8px;
+}
+.letter-card{
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  padding:20px 18px;
+  background:var(--card);
+  box-shadow:4px 4px 0 var(--gold);
+  display:grid;
+  gap:13px;
+  animation:unfoldLetter .5s ease both;
+}
+@keyframes unfoldLetter{
+  from{transform:translateY(-8px) scaleY(.92);opacity:.4}
+  to{transform:none;opacity:1}
+}
+.letter-card p:not(.eyebrow):not(.letter-sig){
+  font-size:16px;
+  line-height:1.68;
+  color:var(--ink);
+}
+.letter-sig{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:700;
+  font-size:26px;
+  color:var(--crimson);
+  transform:rotate(-3deg);
+  justify-self:start;
+  margin-top:2px;
+}
+
+/* Guest Dossier verdict */
+.verdict-row{
+  grid-column:1 / -1;
+  background:var(--gold-soft);
+  border-radius:7px;
+  padding:10px 12px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* Room Service Vouchers */
+.voucher-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+}
+.voucher-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+@media (min-width:440px){
+  .voucher-grid{grid-template-columns:1fr 1fr}
+}
+.voucher-btn{
+  text-align:left;
+  font:inherit;
+  color:var(--ink);
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  padding:12px 13px;
+  display:grid;
+  gap:5px;
+  align-content:start;
+  cursor:pointer;
+  min-height:110px;
+  min-width:0;
+  transition:background-color .14s, transform .1s, box-shadow .14s;
+}
+.voucher-btn:hover{background:var(--gold-pale)}
+.voucher-btn[aria-pressed="true"]{
+  background:var(--gold-soft);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.voucher-tag{
+  font-family:var(--font-mono);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+}
+.voucher-tag.spicy{color:var(--crimson)}
+.voucher-tag.real{color:var(--emerald)}
+.voucher-t{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:16px;
+  line-height:1.22;
+}
+.voucher-d{
+  font-size:13.5px;
+  line-height:1.45;
+  color:var(--ink-soft);
+}
+.voucher-btn[aria-pressed="true"] .voucher-d{color:var(--ink)}
+
+textarea.suite-input{
+  width:100%;
+  font:inherit;
+  font-size:14.5px;
+  color:var(--ink);
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  padding:10px 12px;
+  resize:vertical;
+  min-height:82px;
+}
+
+/* Rigged 5-star host rating */
+.stars{display:flex;gap:8px;flex-wrap:wrap}
+.star-btn{
+  width:48px;height:48px;
+  font-size:23px;
+  line-height:1;
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--ink);
+  border-radius:9px;
+  cursor:pointer;
+  transition:transform .1s, background-color .15s;
+}
+.star-btn.on{background:var(--gold-soft);box-shadow:2px 2px 0 var(--ink)}
+.star-btn.nope{animation:wobble .35s}
+.star-btn:disabled{cursor:default}
+.ok-msg{font-size:14px;font-weight:600;color:var(--emerald);min-height:1.4em}
+
+/* Replayable Midnight Deck (3D Flip) */
+.deck-lounge{
+  background:var(--night);
+  color:var(--on-night);
+  border:1.5px solid var(--ink);
+  border-radius:12px;
+  padding:18px 16px;
+  display:grid;
+  gap:14px;
+  box-shadow:5px 5px 0 var(--gold);
+}
+.deck-lounge .eyebrow{color:var(--gold-soft)}
+.deck-lounge .fine{color:rgba(247,240,230,.78)}
+.deck-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.deck-tab{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--on-night);
+  background:rgba(255,253,248,.07);
+  border:1px solid rgba(200,150,62,.45);
+  border-radius:999px;
+  padding:7px 12px;
+  min-height:38px;
+  cursor:pointer;
+  transition:background-color .15s, color .15s;
+}
+.deck-tab[aria-selected="true"]{
+  background:var(--gold);
+  color:var(--ink);
+  border-color:var(--gold);
+}
+.deck-scene{
+  perspective:900px;
+}
+.deck-card{
+  position:relative;
+  width:100%;
+  min-height:186px;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  text-align:left;
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.deck-card.flipped{transform:rotateY(180deg)}
+.deck-face{
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  border-radius:11px;
+  padding:18px 16px;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  text-align:center;
+  gap:8px;
+}
+.deck-front{
+  background:linear-gradient(145deg, #251921, #150f14);
+  border:1.5px solid var(--gold);
+  color:var(--gold-soft);
+}
+.deck-monogram{
+  font-family:var(--font-ar);
+  font-size:38px;
+  line-height:1.1;
+  color:var(--amber);
+}
+.deck-back{
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid var(--gold);
+  transform:rotateY(180deg);
+  align-content:space-between;
+  justify-items:stretch;
+  text-align:left;
+}
+.deck-back-text{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:18.5px;
+  line-height:1.38;
+  color:var(--ink);
+}
+.deck-meta{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--gold-deep);
+}
+.deck-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+.btn.dark-ghost{
+  background:rgba(255,253,248,.08);
+  color:var(--on-night);
+  border-color:rgba(200,150,62,.55);
+  box-shadow:none;
+}
+.btn.dark-ghost:hover:not(:disabled){background:rgba(255,253,248,.16)}
+.replay-wrap{
+  display:grid;
+  justify-items:center;
+  gap:6px;
+  padding-top:10px;
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
@@ -1389,8 +1768,163 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
     </div>
   </section>
 
-  <!-- ROOM 5: SUITE 2027 UNLOCKED (Task 5) -->
-  <section class="folio" id="s-suite" hidden></section>
+  <!-- ROOM 5: SUITE 2027 UNLOCKED -->
+  <section class="folio" id="s-suite" hidden aria-labelledby="suiteHeading">
+    <div class="folio-head">
+      <span>Hôtel Minuit · Suite 2027</span>
+      <span>Unlocked</span>
+    </div>
+    <div class="folio-body">
+      <div class="guest-plate">
+        <p class="eyebrow">Happy New Year 2027</p>
+        <div class="guest-names">
+          <span class="ar-hero"><bdi lang="ar" dir="rtl" data-ar-name></bdi></span>
+          <span class="en-hero" data-en-full></span>
+        </div>
+        <button type="button" class="stamp seal-btn" id="suiteSeal" aria-label="Suite 2027 official seal">Suite 2027</button>
+      </div>
+
+      <div class="secret-note" id="suiteSecret" hidden>
+        <p class="eyebrow">Secret unlocked</p>
+        <p>Out of everyone I got close to this year, nobody comes even a little close to you. Not even close.</p>
+      </div>
+
+      <div>
+        <h2 id="suiteHeading">Welcome to 2027, Lily.</h2>
+        <p class="lead" style="margin-top:6px">Your suite is unlocked. Tap the midnight mountain sky to launch a spark, break the wax seal when you're ready, and claim your 2027 room service pass.</p>
+      </div>
+
+      <!-- 1. Interactive Midnight Mountain Sky -->
+      <div class="suite-block" style="border-top:0;padding-top:0">
+        <div>
+          <h3>Light a 2027 spark</h3>
+          <p class="fine">Tap anywhere in the midnight sky above the peaks.</p>
+        </div>
+        <div class="sky-box" id="skyBox" role="button" tabindex="0" aria-label="Tap to launch a 2027 spark in the midnight sky">
+          <canvas id="skyCanvas" aria-hidden="true"></canvas>
+          <svg class="sky-mountains" viewBox="0 0 480 72" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 72V44L62 18L118 46L186 10L256 48L322 20L396 42L448 16L480 34V72Z" fill="#0d090c" opacity="0.86"/>
+            <path d="M0 72V54L88 32L152 56L232 24L312 52L384 30L480 50V72Z" fill="#080507"/>
+          </svg>
+          <p class="sky-hint" id="skyHint">Tap anywhere in the sky</p>
+          <p class="sky-wish" id="skyWish" aria-live="polite"></p>
+        </div>
+        <p class="sky-counter" id="skyCounter" aria-live="polite"></p>
+      </div>
+
+      <!-- 2. Wax-Sealed Heartfelt Letter -->
+      <div class="suite-block">
+        <button type="button" class="wax-envelope" id="waxEnvelope" aria-expanded="false" aria-controls="letterCard">
+          <span class="wax-flap" aria-hidden="true"></span>
+          <span class="wax-seal" aria-hidden="true">T</span>
+          <span class="wax-title">One real letter &mdash; zero jokes inside</span>
+          <span class="eyebrow">Tap to break the wax seal</span>
+        </button>
+
+        <article class="letter-card" id="letterCard" tabindex="-1" hidden>
+          <p class="eyebrow" style="color:var(--crimson)">From <span data-from-name></span> &middot; New Year 2027</p>
+          <div id="letterBody" style="display:grid;gap:12px"></div>
+          <p class="letter-sig">&mdash; <span data-from-name></span></p>
+        </article>
+      </div>
+
+      <!-- 3. Official 2026 -> 2027 Guest Dossier -->
+      <div class="suite-block">
+        <div>
+          <h3>Your Official Guest Dossier</h3>
+          <p class="fine">Management took notes the whole time. Obviously.</p>
+        </div>
+        <dl class="dossier-dl" id="dossierList"></dl>
+        <p class="verdict-row" id="dossierVerdict"></p>
+      </div>
+
+      <!-- 4. Room Service Vouchers (Pick up to 3) -->
+      <div class="suite-block">
+        <div class="voucher-head">
+          <h3>Room Service Menu</h3>
+          <span class="eyebrow" id="voucherCount">0 / 3 selected</span>
+        </div>
+        <p class="fine">Pick up to <strong>3 vouchers</strong> for 2027. Everything is allowed &mdash; tap a selected card again to swap it out.</p>
+        <div class="voucher-grid" id="voucherGrid"></div>
+        <p class="warn-msg" id="voucherLimitMsg" aria-live="polite"></p>
+
+        <div id="customVoucherBox" hidden style="display:grid;gap:6px">
+          <label for="customVoucherInput" class="eyebrow">Your custom 2027 request</label>
+          <textarea class="suite-input" id="customVoucherInput" placeholder="Write literally anything you want for 2027..."></textarea>
+        </div>
+      </div>
+
+      <!-- 5. Rigged 5-Star Host Rating -->
+      <div class="suite-block" id="ratingBlock" hidden>
+        <div>
+          <h3>Rate your host before checkout</h3>
+          <p class="fine">Mandatory. Completely unbiased.</p>
+        </div>
+        <div class="stars" id="starGroup" role="group" aria-label="Rate your host from 1 to 5 stars"></div>
+        <p class="warn-msg" id="starMsg" aria-live="polite"></p>
+      </div>
+
+      <!-- 6. Copyable 2027 Pass Receipt -->
+      <div class="suite-block" id="passBox" hidden>
+        <div>
+          <h3>Your 2027 Reservation Pass</h3>
+          <p class="fine">Copy this and send it straight to <span data-from-name></span> so he owes you all three.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="copyPassBtn">Copy my 2027 pass</button>
+          <span class="ok-msg" id="copyPassStatus" aria-live="polite"></span>
+        </div>
+        <textarea class="suite-input" id="passFallback" rows="8" readonly hidden aria-label="2027 reservation pass text"></textarea>
+      </div>
+
+      <!-- 7. Replayable Midnight Deck (36 cards, 3 moods) -->
+      <div class="suite-block" id="deckSection">
+        <div class="deck-lounge">
+          <div>
+            <p class="eyebrow">Unlocked Forever · Never Get Bored</p>
+            <h3 style="margin-top:4px;color:var(--on-night)">The Midnight Deck</h3>
+            <p class="fine" style="margin-top:4px">Come back to this anytime we're texting, on a late drive, or hanging out. 36 cards across 3 moods &mdash; tap to flip, draw next, or copy straight to chat.</p>
+          </div>
+
+          <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Midnight Deck mood">
+            <button type="button" class="deck-tab" role="tab" data-deck="smile" aria-selected="true">Make Me Smile</button>
+            <button type="button" class="deck-tab" role="tab" data-deck="flirty" aria-selected="false">Flirty &amp; Chaotic</button>
+            <button type="button" class="deck-tab" role="tab" data-deck="deep" aria-selected="false">Deep &amp; Real</button>
+          </div>
+
+          <div class="deck-scene">
+            <button type="button" class="deck-card" id="deckCard" aria-pressed="false" aria-label="Flip Midnight Deck card">
+              <span class="deck-face deck-front">
+                <span class="eyebrow" id="deckMoodLabel">Make Me Smile</span>
+                <span class="deck-monogram" aria-hidden="true"><bdi lang="ar" dir="rtl" data-ar-name></bdi></span>
+                <span class="eyebrow">Tap card to reveal</span>
+              </span>
+              <span class="deck-face deck-back">
+                <span class="deck-meta">
+                  <span id="deckBackMood">Make Me Smile</span>
+                  <span id="deckCardNum">1 / 12</span>
+                </span>
+                <span class="deck-back-text" id="deckBackText"></span>
+                <span class="eyebrow" style="color:var(--ink-soft)">Hôtel Minuit &middot; Suite 2027</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="deck-actions">
+            <button type="button" class="btn gold" id="nextCardBtn">Draw next card</button>
+            <button type="button" class="btn dark-ghost" id="copyCardBtn">Copy prompt for <span data-from-name></span></button>
+          </div>
+          <p class="ok-msg" id="copyCardStatus" style="color:var(--amber)" aria-live="polite"></p>
+          <textarea class="suite-input" id="cardCopyFallback" rows="3" readonly hidden aria-label="Deck card prompt text"></textarea>
+        </div>
+      </div>
+
+      <div class="replay-wrap">
+        <p class="fine" style="text-align:center">P.S. Nothing happens if you tap the emerald Suite 2027 stamp 5 times. Definitely don't test that.</p>
+        <button type="button" class="link-btn" id="replayBtn">Replay from the Lobby</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="cam-flash" id="camFlash" aria-hidden="true"></div>
@@ -2935,6 +3469,592 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
     $("corkHandle").disabled = false;
     setCorkPressure(0);
   };
+
+  /* ---------- ROOM 5: SUITE 2027 UNLOCKED ---------- */
+  var SKY_WISHES = [
+    "New gym PRs all year",
+    "Higher peaks & sunrise summits",
+    "Special Night: Season 2",
+    "More laughs till 3 AM",
+    "Stay dangerously ambitious",
+    "رفاعي sends his best regards",
+    "Zero awkwardness, always",
+    "Every goal you touch turns gold",
+    "Best duo in the room",
+    "More nights where we forget the clock",
+    "Still my favorite trouble",
+    "2027 is literally yours, Lily"
+  ];
+  var VOUCHERS = [
+    { id: "hike", tag: "Adventure", cls: "", t: "Sunrise Hike + Recovery Feast", d: "You pick the trail, I bring the playlist and post-hike food. Zero complaining allowed." },
+    { id: "gym", tag: "Adventure", cls: "", t: "Gym Session + Unqualified Spotter", d: "We hit a workout together. I promise 60% actual spotting and only 40% distracting you." },
+    { id: "special2", tag: "After Midnight", cls: "spicy", t: "Special Night: Season 2", d: "No phones, no rush, no acting polite. Whenever you say the word." },
+    { id: "control", tag: "After Midnight", cls: "spicy", t: "Total Control Night", d: "One full night where you call every shot. Zero vetoes, zero negotiations." },
+    { id: "truth", tag: "Real", cls: "real", t: "One Unfiltered Midnight Truth", d: "Ask me literally anything — feelings, secrets, confessions. 100% honesty, zero dodging." },
+    { id: "refaie", tag: "After Midnight", cls: "spicy", t: "The Classified رفاعي Pass", d: "Self-explanatory. Handle with care. Valid all of 2027." },
+    { id: "drive", tag: "Real", cls: "real", t: "Ambition & Late-Night Drive", d: "Coffee, open road, loud music, talking about everything we're building in 2027." },
+    { id: "custom", tag: "Wildcard", cls: "", t: "Write Your Own — Everything Allowed", d: "Name literally anything you want. No rules, no limits." }
+  ];
+  var STAR_ROASTS = {
+    1: "1 star? After building you a whole midnight hotel? Blocked.",
+    2: "2 stars? Remember who paid for the suite, Lily.",
+    3: "Three stars is deeply disrespectful to Special Night."
+  };
+  var DECK_LABELS = {
+    smile: "Make Me Smile",
+    flirty: "Flirty & Chaotic",
+    deep: "Deep & Real"
+  };
+  var DECK_CARDS = {
+    smile: [
+      "Reminder: You're the rare mix of wildly ambitious and ridiculously fun to be around. Don't ever tone either down.",
+      "Somewhere right now, your future 2027 PR is already nervous about you walking into the gym.",
+      "If anyone asks who carried the best energy of 2026, management has your name highlighted in gold.",
+      "You hike like you have something to prove to the mountain — and honestly, the mountain usually loses.",
+      "Whenever a week feels heavy, remember there is literally an entire midnight hotel built just to make you laugh.",
+      "You make working on yourself look effortless, even when I know how hard you actually grind.",
+      "Top-tier laugh, dangerous ambition, zero boring conversations. Easily my favorite notification.",
+      "Hype check: name one bold 2027 goal you haven't told anyone yet — I'm already betting on you hitting it.",
+      "Even when you pretend to be strictly innocent for 5 seconds, it's still hilarious every single time.",
+      "You deserve a year full of heavy lifts, clear trails, cold mornings, and nights that stay warm.",
+      "Quick fact: every single time we hang out, the bar for everyone else quietly drops another floor.",
+      "Keep building your empire, Lily — and keep saving me a front-row seat."
+    ],
+    flirty: [
+      "Be honest: what's the exact percentage of our next hangout that stays strictly innocent?",
+      "Dare: text Tarek right now with zero context — \"Schedule Special Night: Season 2.\"",
+      "Confession prompt: what was the very first moment you realized we definitely weren't just polite friends?",
+      "Pick one for tonight: late-night drive with loud music, or skipping straight to the after-midnight part.",
+      "Truth: how many seconds did you actually hesitate before clicking the classified رفاعي file?",
+      "Next gym session rule: whoever fails a rep first owes the other one unrestricted favor. Deal?",
+      "Rate our chemistry out of 10 — and remember the slider already caught you lying earlier.",
+      "Dare: send me the one thing you'd never put in a normal text if we weren't this close.",
+      "Scenario: we're stuck in a cabin at the top of a hike with zero signal. What happens in hour one?",
+      "Truth: what's one thing I do that makes you fold faster than you'd ever admit out loud?",
+      "Send me a 1-word hint about what you want from your next Total Control Night.",
+      "Official poll: should رفاعي get a VIP loyalty card for 2027? Reply Yes or Definitely."
+    ],
+    deep: [
+      "What's the single biggest version of yourself you're trying to step into by the end of 2027?",
+      "When you're out on a trail or mid-workout, what thought keeps pushing you when you're tired?",
+      "What's something about yourself this year that you're quietly really proud of?",
+      "What makes you feel most completely yourself around another person — zero performance, zero mask?",
+      "If 2027 handed you one guaranteed win with zero fear of failing, what would you go after first?",
+      "What's one habit or mindset from 2026 you're leaving behind at 23:59 tonight?",
+      "Tell me a real memory from this year that still replays in your head when you're driving alone.",
+      "What's a compliment people rarely give you that actually hits closest to who you really are?",
+      "When life gets loud and ambitious, what actually helps your mind slow down and breathe?",
+      "What's one place in the world you want to hike or wake up in before 2027 ends?",
+      "Be real: what's your favorite thing about how effortless things feel between the two of us?",
+      "One honest midnight wish for 2027 — no jokes, no playing cool. Say it straight."
+    ]
+  };
+
+  function copyWithFallback(text, statusEl, fallbackEl, successMsg) {
+    function showFallback() {
+      fallbackEl.hidden = false;
+      fallbackEl.value = text;
+      fallbackEl.focus();
+      fallbackEl.select();
+      statusEl.textContent = "Copy it from the box below and send it to " + CONFIG.FROM + ".";
+    }
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(function () {
+          fallbackEl.hidden = true;
+          statusEl.textContent = successMsg;
+        }, showFallback);
+      } else {
+        showFallback();
+      }
+    } catch (e) {
+      showFallback();
+    }
+  }
+
+  /* Interactive Mountain Sky */
+  var sky = { rockets: [], sparks: [], stars: [], raf: 0, ctx: null, W: 0, H: 0 };
+  function skySetup() {
+    var c = $("skyCanvas");
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    sky.W = r.width; sky.H = r.height;
+    c.width = Math.round(r.width * dpr);
+    c.height = Math.round(r.height * dpr);
+    sky.ctx = c.getContext("2d");
+    sky.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!sky.stars.length) {
+      for (var i = 0; i < 38; i++) {
+        sky.stars.push({
+          x: Math.random(),
+          y: Math.random() * 0.72,
+          r: 0.7 + Math.random() * 1.3,
+          a: 0.3 + Math.random() * 0.65
+        });
+      }
+    }
+    drawSkyStars();
+  }
+  function drawSkyStars() {
+    if (!sky.ctx) return;
+    sky.ctx.clearRect(0, 0, sky.W, sky.H);
+    sky.stars.forEach(function (st) {
+      sky.ctx.globalAlpha = st.a;
+      sky.ctx.fillStyle = "#f7f0e6";
+      sky.ctx.beginPath();
+      sky.ctx.arc(st.x * sky.W, st.y * sky.H, st.r, 0, 6.283);
+      sky.ctx.fill();
+    });
+    sky.ctx.globalAlpha = 1;
+  }
+  function skyLaunch(x, y) {
+    if (!sky.ctx || Math.abs(sky.W - $("skyCanvas").getBoundingClientRect().width) > 2) skySetup();
+    if (!sky.ctx) return;
+    var cols = ["#f2c15a", "#e8788a", "#fffdf8", "#c8963e"];
+    var g = 0.12, dy = Math.max(28, sky.H - y);
+    sky.rockets.push({
+      x: x, y: sky.H - 12,
+      vy: -Math.sqrt(2 * g * dy), g: g,
+      c: cols[Math.floor(Math.random() * cols.length)]
+    });
+    if (!reduce && !sky.raf) sky.raf = requestAnimationFrame(skyFrame);
+  }
+  function skyFrame() {
+    var ctx = sky.ctx, W = sky.W, H = sky.H;
+    var cols = ["#f2c15a", "#e8788a", "#fffdf8", "#c8963e"];
+    drawSkyStars();
+    sky.rockets = sky.rockets.filter(function (r) {
+      r.vy += r.g; r.y += r.vy;
+      ctx.fillStyle = r.c;
+      ctx.beginPath(); ctx.arc(r.x, r.y, 2.3, 0, 6.283); ctx.fill();
+      if (r.vy >= -0.3) {
+        var n = 40 + Math.floor(Math.random() * 18), sp = 1.6 + Math.random() * 1.5;
+        for (var i = 0; i < n; i++) {
+          var a = (Math.PI * 2 * i) / n + Math.random() * 0.2;
+          var s = sp * (0.55 + Math.random() * 0.55);
+          sky.sparks.push({
+            x: r.x, y: r.y,
+            vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+            life: 1, decay: 0.015 + Math.random() * 0.014,
+            c: Math.random() < 0.3 ? "#fffdf8" : r.c
+          });
+        }
+        return false;
+      }
+      return true;
+    });
+    sky.sparks = sky.sparks.filter(function (p) {
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.038;
+      p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+      if (p.life <= 0) return false;
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 1.9, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1;
+      return true;
+    });
+    if ((sky.rockets.length || sky.sparks.length) && S.step === "suite") {
+      sky.raf = requestAnimationFrame(skyFrame);
+    } else {
+      drawSkyStars();
+      sky.raf = 0;
+    }
+  }
+  function skyMilestone(n) {
+    if (n >= 50) return "50+ sparks — the whole mountain range is lit up.";
+    if (n >= 35) return "35 sparks. Officially a private festival.";
+    if (n >= 20) return "20 sparks. Okay, you're hooked.";
+    if (n >= 10) return "10 sparks launched into 2027.";
+    if (n >= 5) return "5 sparks — warming up nicely.";
+    return "Spark sent into 2027.";
+  }
+  function triggerSkySpark(x, y) {
+    skyLaunch(x, y);
+    S.sparksLaunched++;
+    save();
+    SFX.play("tick");
+    var wish = SKY_WISHES[(S.sparksLaunched - 1) % SKY_WISHES.length];
+    $("skyHint").hidden = true;
+    $("skyWish").textContent = wish;
+    $("skyCounter").textContent = "Sparks launched: " + S.sparksLaunched + " · " + skyMilestone(S.sparksLaunched);
+    renderDossier();
+  }
+  $("skyBox").addEventListener("pointerdown", function (e) {
+    var r = $("skyBox").getBoundingClientRect();
+    triggerSkySpark(e.clientX - r.left, e.clientY - r.top);
+  });
+  $("skyBox").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    if (!sky.ctx) skySetup();
+    triggerSkySpark((sky.W || 300) * (0.18 + Math.random() * 0.64), (sky.H || 200) * (0.18 + Math.random() * 0.36));
+  });
+
+  /* Wax-Sealed Letter */
+  function renderLetter() {
+    var body = $("letterBody");
+    if (!body.childElementCount) {
+      CONFIG.LETTER_PARAGRAPHS.forEach(function (para) {
+        var p = document.createElement("p");
+        if (para.indexOf(CONFIG.NAME_AR) !== -1) {
+          var parts = para.split(CONFIG.NAME_AR);
+          parts.forEach(function (part, idx) {
+            if (part) p.appendChild(document.createTextNode(part));
+            if (idx < parts.length - 1) {
+              var b = document.createElement("bdi");
+              b.lang = "ar"; b.dir = "rtl"; b.className = "ar-inline";
+              b.textContent = CONFIG.NAME_AR;
+              p.appendChild(b);
+            }
+          });
+        } else {
+          p.textContent = para;
+        }
+        body.appendChild(p);
+      });
+    }
+    $("waxEnvelope").hidden = !!S.letterOpened;
+    $("waxEnvelope").setAttribute("aria-expanded", S.letterOpened ? "true" : "false");
+    $("letterCard").hidden = !S.letterOpened;
+  }
+  $("waxEnvelope").addEventListener("click", function () {
+    S.letterOpened = true;
+    save();
+    SFX.play("wax");
+    renderLetter();
+    $("letterCard").focus({ preventScroll: true });
+  });
+
+  /* Guest Dossier */
+  function buildVerdict() {
+    if (S.refaieClicked && S.innocenceAttempts > 0) {
+      return "Tried to act innocent on the slider after clicking the رفاعي file in " + S.refaieTimeSec.toFixed(1) + "s. Iconic contradiction.";
+    }
+    if (S.refaieClicked && S.finalInnocence >= 95) {
+      return "Zero pretense, clicked رفاعي immediately, locked in " + S.finalInnocence + "%. Unmatched energy.";
+    }
+    if (!S.refaieClicked) {
+      return "Somehow resisted clicking the رفاعي file. Management is genuinely shocked (and suspicious).";
+    }
+    return "Ambitious by day, certified Suite 2027 menace after midnight. Welcome to your year, Lily.";
+  }
+  function renderDossier() {
+    var dl = $("dossierList");
+    dl.innerHTML = "";
+    var rows = [
+      ["Biometric scan", S.pullAways ? "Pulled away " + S.pullAways + (S.pullAways === 1 ? " time" : " times") + " before committing" : "Zero pull-aways. Locked in."],
+      ["2026 Vault seals", S.scratched.length + " of 3 scratched"],
+      ["Classified رفاعي file", S.refaieClicked
+        ? "Opened in " + Number(S.refaieTimeSec || 0).toFixed(1) + "s" + (S.refaieExcuseTried ? " (claimed accident — denied)" : " (owned it)")
+        : "Miraculously resisted"],
+      ["Innocence check", S.innocenceAttempts
+        ? "Rejected — auto-corrected to " + (S.finalInnocence || 96) + "%"
+        : (S.finalInnocence != null ? S.finalInnocence + "% (honest)" : "96%")],
+      ["Cancel attempts", S.cancelDodges ? S.cancelDodges + " dodges before button went hiking" : "Never tried to cancel"],
+      ["Jackpot spins", S.spins + (S.jackpotHit ? " (Triple Gold Hit)" : "")],
+      ["2027 sky sparks", String(S.sparksLaunched || 0)]
+    ];
+    rows.forEach(function (pair) {
+      var dt = document.createElement("dt");
+      dt.textContent = pair[0];
+      var dd = document.createElement("dd");
+      dd.textContent = pair[1];
+      dl.appendChild(dt);
+      dl.appendChild(dd);
+    });
+    $("dossierVerdict").textContent = buildVerdict();
+  }
+
+  /* Room Service Vouchers + Rigged Stars + Pass Copy */
+  function voucherById(id) {
+    return VOUCHERS.filter(function (v) { return v.id === id; })[0];
+  }
+  function renderVouchers() {
+    var grid = $("voucherGrid");
+    grid.innerHTML = "";
+    $("voucherCount").textContent = S.vouchers.length + " / 3 selected";
+    VOUCHERS.forEach(function (v) {
+      var active = S.vouchers.indexOf(v.id) !== -1;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "voucher-btn";
+      btn.setAttribute("data-voucher-id", v.id);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+
+      var tag = document.createElement("span");
+      tag.className = "voucher-tag" + (v.cls ? " " + v.cls : "");
+      tag.textContent = active ? "Selected · " + v.tag : v.tag;
+      var t = document.createElement("span");
+      t.className = "voucher-t";
+      t.textContent = v.t;
+      var d = document.createElement("span");
+      d.className = "voucher-d";
+      d.textContent = v.d;
+
+      btn.appendChild(tag); btn.appendChild(t); btn.appendChild(d);
+      btn.addEventListener("click", function () {
+        var idx = S.vouchers.indexOf(v.id);
+        if (idx !== -1) {
+          S.vouchers.splice(idx, 1);
+          $("voucherLimitMsg").textContent = "";
+          SFX.play("click");
+        } else if (S.vouchers.length >= 3) {
+          $("voucherLimitMsg").textContent = "Max 3 vouchers, greedy — tap any selected card to swap it out.";
+          SFX.play("alarm");
+          return;
+        } else {
+          S.vouchers.push(v.id);
+          $("voucherLimitMsg").textContent = "";
+          SFX.play("chime");
+        }
+        save();
+        renderSuiteSelections();
+      });
+      grid.appendChild(btn);
+    });
+    var hasCustom = S.vouchers.indexOf("custom") !== -1;
+    $("customVoucherBox").hidden = !hasCustom;
+    if (hasCustom && $("customVoucherInput").value !== S.customVoucherText) {
+      $("customVoucherInput").value = S.customVoucherText;
+    }
+  }
+  $("customVoucherInput").addEventListener("input", function () {
+    S.customVoucherText = $("customVoucherInput").value;
+    save();
+  });
+
+  function renderStars() {
+    var box = $("starGroup");
+    box.innerHTML = "";
+    for (var i = 1; i <= 5; i++) {
+      (function (n) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "star-btn" + (S.rating && n <= S.rating ? " on" : "");
+        b.setAttribute("data-star", String(n));
+        b.setAttribute("aria-label", n + (n === 1 ? " star" : " stars"));
+        b.textContent = "\u2605";
+        b.disabled = !!S.rating;
+        b.addEventListener("click", function () {
+          if (S.rating) return;
+          if (n <= 3) {
+            S.ratingAttempts++;
+            S.ratingMsg = STAR_ROASTS[n];
+            save();
+            $("starMsg").textContent = S.ratingMsg;
+            b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+            SFX.play("alarm");
+            return;
+          }
+          S.rating = 5;
+          S.ratingMsg = n === 4
+            ? "Close enough. Rounded up to 5 stars for accuracy."
+            : "5 stars. Taste confirmed.";
+          save();
+          SFX.play("chime");
+          renderSuiteSelections();
+          $("passBox").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+        });
+        box.appendChild(b);
+      })(i);
+    }
+    $("starMsg").textContent = S.ratingMsg || "";
+  }
+
+  function buildPassReceipt() {
+    var lines = [
+      "Hôtel Minuit — Suite 2027 Reservation Pass",
+      "Guest: " + CONFIG.NAME_AR + " (" + CONFIG.NAME_EN + " / " + CONFIG.NICKNAME + ")",
+      "Vouchers claimed (" + S.vouchers.length + "/3):"
+    ];
+    S.vouchers.forEach(function (id, i) {
+      var v = voucherById(id);
+      if (!v) return;
+      if (id === "custom" && S.customVoucherText.trim()) {
+        lines.push((i + 1) + ". " + v.t + " — \"" + S.customVoucherText.trim() + "\"");
+      } else {
+        lines.push((i + 1) + ". " + v.t);
+      }
+    });
+    lines.push("Refaie file: " + (S.refaieClicked ? "opened in " + Number(S.refaieTimeSec || 0).toFixed(1) + "s" : "resisted"));
+    lines.push("Innocence check: " + (S.finalInnocence != null ? S.finalInnocence + "%" : "96%"));
+    lines.push("Host rating: 5 stars" + (S.ratingAttempts ? " (after " + S.ratingAttempts + " rejected attempts)" : ""));
+    lines.push("Happy New Year 2027, " + CONFIG.FROM + ". Honor the pass.");
+    return lines.join("\n");
+  }
+
+  $("copyPassBtn").addEventListener("click", function () {
+    SFX.play("click");
+    copyWithFallback(
+      buildPassReceipt(),
+      $("copyPassStatus"),
+      $("passFallback"),
+      "Copied! Paste it straight into chat with " + CONFIG.FROM + "."
+    );
+  });
+
+  function renderSuiteSelections() {
+    renderVouchers();
+    var hasPick = S.vouchers.length > 0;
+    $("ratingBlock").hidden = !hasPick;
+    $("passBox").hidden = !(hasPick && S.rating);
+    if (hasPick) renderStars();
+  }
+
+  /* 36-Card Replayable Midnight Deck */
+  var deckQueues = { smile: [], flirty: [], deep: [] };
+  var currentDeckCard = { cat: "smile", idx: 0, num: 1, flipped: false };
+
+  function shuffleIdx(n) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(i);
+    for (var j = a.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1));
+      var t = a[j]; a[j] = a[k]; a[k] = t;
+    }
+    return a;
+  }
+
+  function ensureDeckQueue(cat) {
+    var total = DECK_CARDS[cat].length;
+    if (!deckQueues[cat].length) {
+      var unseen = [];
+      for (var i = 0; i < total; i++) {
+        if (S.deckSeen[cat].indexOf(i) === -1) unseen.push(i);
+      }
+      if (!unseen.length) {
+        S.deckSeen[cat] = [];
+        unseen = shuffleIdx(total);
+        if (unseen.length > 1 && currentDeckCard.cat === cat && unseen[0] === currentDeckCard.idx) {
+          unseen.push(unseen.shift());
+        }
+      } else {
+        for (var j = unseen.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1));
+          var tmp = unseen[j]; unseen[j] = unseen[k]; unseen[k] = tmp;
+        }
+      }
+      deckQueues[cat] = unseen;
+    }
+  }
+
+  function drawCardFor(cat, resetFlip) {
+    ensureDeckQueue(cat);
+    var nextIdx = deckQueues[cat].shift();
+    if (S.deckSeen[cat].indexOf(nextIdx) === -1) S.deckSeen[cat].push(nextIdx);
+    save();
+    currentDeckCard = {
+      cat: cat,
+      idx: nextIdx,
+      num: S.deckSeen[cat].length,
+      flipped: resetFlip ? false : currentDeckCard.flipped
+    };
+    renderDeck();
+  }
+
+  function renderDeck() {
+    var cat = S.deckCategory || "smile";
+    if (!DECK_CARDS[cat]) cat = "smile";
+    document.querySelectorAll("#deckTabs [data-deck]").forEach(function (tab) {
+      tab.setAttribute("aria-selected", tab.getAttribute("data-deck") === cat ? "true" : "false");
+    });
+    if (currentDeckCard.cat !== cat) {
+      drawCardFor(cat, true);
+      return;
+    }
+    var total = DECK_CARDS[cat].length;
+    var text = DECK_CARDS[cat][currentDeckCard.idx] || DECK_CARDS[cat][0];
+    $("deckMoodLabel").textContent = DECK_LABELS[cat];
+    $("deckBackMood").textContent = DECK_LABELS[cat];
+    $("deckCardNum").textContent = currentDeckCard.num + " / " + total;
+    $("deckBackText").textContent = text;
+    $("deckCard").classList.toggle("flipped", !!currentDeckCard.flipped);
+    $("deckCard").setAttribute("aria-pressed", currentDeckCard.flipped ? "true" : "false");
+    $("copyCardStatus").textContent = "";
+    $("cardCopyFallback").hidden = true;
+  }
+
+  document.querySelectorAll("#deckTabs [data-deck]").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var cat = tab.getAttribute("data-deck");
+      if (cat === S.deckCategory && currentDeckCard.cat === cat) return;
+      S.deckCategory = cat;
+      save();
+      SFX.play("click");
+      drawCardFor(cat, true);
+    });
+  });
+  $("deckCard").addEventListener("click", function () {
+    currentDeckCard.flipped = !currentDeckCard.flipped;
+    SFX.play("tick");
+    $("deckCard").classList.toggle("flipped", currentDeckCard.flipped);
+    $("deckCard").setAttribute("aria-pressed", currentDeckCard.flipped ? "true" : "false");
+  });
+  $("nextCardBtn").addEventListener("click", function () {
+    SFX.play("click");
+    drawCardFor(S.deckCategory || "smile", true);
+  });
+  $("copyCardBtn").addEventListener("click", function () {
+    var cat = currentDeckCard.cat || "smile";
+    var cardText = DECK_CARDS[cat][currentDeckCard.idx] || DECK_CARDS[cat][0];
+    var msg = "Midnight Deck (" + DECK_LABELS[cat] + "):\n\"" + cardText + "\"";
+    SFX.play("click");
+    copyWithFallback(
+      msg,
+      $("copyCardStatus"),
+      $("cardCopyFallback"),
+      "Prompt copied! Drop it in chat with " + CONFIG.FROM + "."
+    );
+  });
+
+  /* Suite Seal Easter Egg #2 */
+  var suiteSealTaps = 0;
+  $("suiteSeal").addEventListener("click", function () {
+    suiteSealTaps++;
+    var el = $("suiteSeal");
+    el.classList.remove("tap"); void el.offsetWidth; el.classList.add("tap");
+    SFX.play("tick");
+    if (suiteSealTaps >= 5 && S.secretsFound.indexOf("suite") === -1) {
+      S.secretsFound.push("suite");
+      save();
+      $("suiteSecret").hidden = false;
+      SFX.play("chime");
+    }
+  });
+
+  $("replayBtn").addEventListener("click", function () {
+    SFX.play("click");
+    sigState.strokes = [];
+    sigState.stamped = false;
+    badgeTaps = 0;
+    suiteSealTaps = 0;
+    deckQueues = { smile: [], flirty: [], deep: [] };
+    resetAll();
+  });
+
+  onEnter.suite = function () {
+    document.querySelectorAll("[data-from-name]").forEach(function (el) { el.textContent = CONFIG.FROM; });
+    $("suiteSecret").hidden = S.secretsFound.indexOf("suite") === -1;
+    $("skyHint").hidden = (S.sparksLaunched || 0) > 0;
+    $("skyCounter").textContent = S.sparksLaunched
+      ? "Sparks launched: " + S.sparksLaunched + " · " + skyMilestone(S.sparksLaunched)
+      : "";
+    renderLetter();
+    renderDossier();
+    renderSuiteSelections();
+    drawCardFor(S.deckCategory || "smile", true);
+    requestAnimationFrame(skySetup);
+    skySetup();
+  };
+  onLeave.suite = function () {
+    if (sky.raf) cancelAnimationFrame(sky.raf);
+    sky.raf = 0;
+  };
+  window.addEventListener("resize", function () {
+    if (S.step === "suite") skySetup();
+  });
 
   /* Expose clean read/test handle */
   window.__SUITE__ = {

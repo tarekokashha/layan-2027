@@ -329,6 +329,139 @@ class TestMidnightSuite(MidnightSuiteTestBase):
         finally:
             ctx.close()
 
+    def test_suite_full_journey_vouchers_deck_and_clipboard_fallback(self):
+        ctx, page, errors = self.new_mobile_page()
+        try:
+            # Seed realistic prior telemetry so Guest Dossier renders real values
+            page.add_init_script(
+                """
+                if (!localStorage.getItem('layan-suite-2027-v1')) {
+                  localStorage.setItem('layan-suite-2027-v1', JSON.stringify({
+                    step: 'suite',
+                    visited: ['lobby','vault','contract','jackpot','countdown','suite'],
+                    lobbyDone: true,
+                    pullAways: 2,
+                    scratched: ['day','night','special'],
+                    refaieClicked: true,
+                    refaieTimeSec: 3.2,
+                    refaieExcuseTried: true,
+                    innocenceAttempts: 1,
+                    finalInnocence: 96,
+                    quizAnswers: {recovery:'cardio', sequel:'noname', rule1:'both'},
+                    cancelDodges: 3,
+                    signed: true,
+                    spins: 3,
+                    jackpotHit: true,
+                    corkPopped: true
+                  }));
+                }
+                """
+            )
+            page.goto(self.base_url, wait_until="domcontentloaded")
+            self.assertTrue(page.locator("#s-suite").is_visible())
+            self.assertFalse(
+                page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            )
+
+            # 1. Easter Egg #2: 5 taps on #suiteSeal reveals #suiteSecret
+            for _ in range(5):
+                page.locator("#suiteSeal").click()
+            self.assertTrue(page.locator("#suiteSecret").is_visible())
+
+            # 2. Interactive Mountain Sky: 5 taps -> sparksLaunched=5 + floating wish
+            sky = page.locator("#skyBox")
+            box = sky.bounding_box()
+            self.assertIsNotNone(box)
+            for i in range(5):
+                page.mouse.click(box["x"] + 50 + i * 35, box["y"] + 60)
+            self.assertEqual(page.evaluate("window.__SUITE__.state().sparksLaunched"), 5)
+            self.assertTrue(len(page.locator("#skyWish").inner_text().strip()) > 0)
+            self.assertIn("5", page.locator("#skyCounter").inner_text())
+
+            # 3. Wax-sealed letter unfolds with all CONFIG.LETTER_PARAGRAPHS and Tarek signature
+            page.locator("#waxEnvelope").click()
+            self.assertTrue(page.locator("#letterCard").is_visible())
+            letter_txt = page.locator("#letterCard").inner_text()
+            self.assertIn("Okay, jokes off for a second, Lily.", letter_txt)
+            self.assertIn("ليان", letter_txt)
+            self.assertIn("Tarek", letter_txt)
+
+            # 4. Guest Dossier reflects real recorded stats
+            dossier_txt = page.locator("#dossierList").inner_text()
+            self.assertIn("3.2", dossier_txt)
+            self.assertIn("96%", dossier_txt)
+            self.assertTrue(len(page.locator("#dossierVerdict").inner_text().strip()) > 0)
+
+            # 5. Vouchers: 8 options, max 3 selectable, 4th blocked cleanly, custom reveals textarea
+            self.assertEqual(page.locator("#voucherGrid [data-voucher-id]").count(), 8)
+            page.locator("[data-voucher-id='hike']").click()
+            page.locator("[data-voucher-id='special2']").click()
+            page.locator("[data-voucher-id='custom']").click()
+            self.assertIn("3 / 3", page.locator("#voucherCount").inner_text())
+            self.assertTrue(page.locator("#customVoucherInput").is_visible())
+            page.locator("#customVoucherInput").fill("Midnight shawarma after hiking")
+
+            # Attempt 4th voucher -> capped at 3 (Review Focus #4)
+            page.locator("[data-voucher-id='refaie']").click()
+            self.assertEqual(len(page.evaluate("window.__SUITE__.state().vouchers")), 3)
+            self.assertNotIn("refaie", page.evaluate("window.__SUITE__.state().vouchers"))
+
+            # 6. Rigged 5-star host rating: stars 1-3 rejected, star 4 rounds to 5
+            for star in (1, 2, 3):
+                page.locator(f"#starGroup button[data-star='{star}']").click()
+            self.assertEqual(page.evaluate("window.__SUITE__.state().ratingAttempts"), 3)
+            self.assertTrue(page.locator("#passBox").is_hidden())
+            page.locator("#starGroup button[data-star='4']").click()
+            self.assertEqual(page.evaluate("window.__SUITE__.state().rating"), 5)
+            self.assertTrue(page.locator("#passBox").is_visible())
+
+            # 7. Clipboard rejection gracefully opens fallback textarea (Review Focus #5)
+            page.evaluate(
+                "Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) }, configurable: true });"
+            )
+            page.locator("#copyPassBtn").click()
+            page.wait_for_timeout(120)
+            self.assertTrue(page.locator("#passFallback").is_visible())
+            receipt = page.locator("#passFallback").input_value()
+            self.assertIn("Sunrise Hike", receipt)
+            self.assertIn("Special Night", receipt)
+            self.assertIn("Midnight shawarma after hiking", receipt)
+
+            # 8. Midnight Deck: 3 tabs, 12 distinct cards per category, 3D flip & copy fallback
+            for cat in ("smile", "flirty", "deep"):
+                page.locator(f"#deckTabs button[data-deck='{cat}']").click()
+                seen = set()
+                for _ in range(12):
+                    page.locator("#deckCard").click()
+                    txt = page.locator("#deckBackText").inner_text().strip()
+                    self.assertTrue(len(txt) > 0)
+                    seen.add(txt)
+                    page.locator("#nextCardBtn").click()
+                self.assertEqual(len(seen), 12, f"Category {cat} did not yield 12 unique cards")
+
+            page.locator("#deckCard").click()
+            page.locator("#copyCardBtn").click()
+            page.wait_for_timeout(120)
+            self.assertTrue(page.locator("#cardCopyFallback").is_visible())
+
+            # 9. Reload preserves Suite state & Desktop viewport has zero overflow
+            page.reload(wait_until="domcontentloaded")
+            self.assertTrue(page.locator("#s-suite").is_visible())
+            self.assertEqual(len(page.evaluate("window.__SUITE__.state().vouchers")), 3)
+            page.set_viewport_size({"width": 1280, "height": 900})
+            page.wait_for_timeout(100)
+            self.assertFalse(
+                page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
+            )
+
+            # 10. Replay resets cleanly back to Lobby
+            page.locator("#replayBtn").click()
+            self.assertTrue(page.locator("#s-lobby").is_visible())
+            self.assertEqual(page.evaluate("window.__SUITE__.state().vouchers"), [])
+            self.assertEqual(errors, [])
+        finally:
+            ctx.close()
+
 
 if __name__ == "__main__":
     unittest.main()
