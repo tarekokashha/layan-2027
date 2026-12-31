@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5eee2">
-<meta name="description" content="Hôtel Minuit — Suite 2027. Private New Year check-in reserved for Layan (Lily).">
+<meta name="description" content="Hôtel Minuit · Suite 2027. Private New Year check-in reserved for Layan (Lily).">
 <meta property="og:title" content="Hôtel Minuit · Suite 2027">
 <meta property="og:description" content="Private New Year check-in reserved for Layan (Lily).">
 <meta property="og:type" content="website">
@@ -1075,7 +1075,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
 }
 .seal-btn.tap{animation:badgeTap .22s ease}
 
-/* Interactive Mountain Sky */
+/* Interactive Desert Night Sky */
 .sky-box{
   position:relative;
   height:230px;
@@ -1096,11 +1096,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
   height:100%;
   display:block;
 }
-.sky-mountains{
+.sky-dunes{
   position:absolute;
   left:0;right:0;bottom:0;
   width:100%;
-  height:72px;
+  height:74px;
   pointer-events:none;
 }
 .sky-hint{
@@ -1135,6 +1135,56 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:fo
   color:var(--ink-soft);
   min-height:1.4em;
 }
+
+/* Playlist Vinyl Card */
+.playlist-card{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:14px;
+  align-items:center;
+  padding:16px 15px;
+  border:1.5px solid var(--ink);
+  border-radius:10px;
+  background:var(--night);
+  color:var(--on-night);
+  box-shadow:4px 4px 0 var(--gold);
+}
+.vinyl-disc{
+  width:68px;
+  height:68px;
+  flex-shrink:0;
+  animation:vinylSpin 9s linear infinite;
+}
+@keyframes vinylSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.playlist-info{
+  display:grid;
+  gap:5px;
+  min-width:0;
+}
+.playlist-info .eyebrow{color:var(--gold-soft)}
+.playlist-info h3{color:var(--on-night);font-size:18px}
+.playlist-info .fine{color:rgba(247,240,230,.78);font-size:13.5px}
+.playlist-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  width:fit-content;
+  margin-top:4px;
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:var(--gold);
+  border-radius:999px;
+  padding:6px 12px;
+  text-decoration:none;
+}
+.playlist-pill:hover{background:#d9a94e}
 
 /* Wax-sealed Heartfelt Letter */
 .wax-envelope{
@@ -1485,12 +1535,12 @@ textarea.suite-input{
 
       <div class="secret-note" id="lobbySecret" hidden>
         <p class="eyebrow">Concierge leak</p>
-        <p>Tarek acted completely calm while spending way too long perfecting this for you. Do not let it go to his head.</p>
+        <p>Tarek acted super chill while spending way too long building this for you. Don't let it go to his head.</p>
       </div>
 
       <div>
         <h1 id="lobbyHeading">Your 2026 pass expires at midnight.</h1>
-        <p class="lead" style="margin-top:8px">Before we hand over the keycard to <strong>Suite 2027</strong>, confirm it's actually you — press and hold the brass seal below.</p>
+        <p class="lead" style="margin-top:8px">Before you get the keycard to <strong>Suite 2027</strong>, prove it's actually you. Press and hold the brass seal below.</p>
       </div>
 
       <div class="scanner-stage">
@@ -1532,7 +1582,7 @@ textarea.suite-input{
       <div>
         <p class="eyebrow">Step 02 · Confidential Recap</p>
         <h2 id="vaultHeading" style="margin-top:4px">Scratch off your 2026 file, Lily.</h2>
-        <p class="fine" style="margin-top:6px">Rub the gold foil off all three cards to unlock your 2027 renewal. (Or tap <strong>Peel</strong> if your thumbs are still sore from the gym.)</p>
+        <p class="fine" style="margin-top:6px">Rub the gold foil off all three cards to unlock your 2027 renewal. (Or tap <strong>Peel</strong> if your hands are still dead from the gym.)</p>
       </div>
 
       <p class="vault-progress" id="vaultProgress" aria-live="polite">0 of 3 seals cleared</p>
@@ -1545,8 +1595,8 @@ textarea.suite-input{
           </div>
           <div class="scratch-stage">
             <div class="scratch-secret">
-              <strong>The disciplined powerhouse</strong>
-              <p>Ambitious, hitting the gym, chasing summits, locked in on building her future. Respectfully, it's unfair how attractive that is.</p>
+              <strong>Locked in on herself</strong>
+              <p>Ambitious, hitting the gym, heading out on desert hikes, and building her own future. Honestly unfair how attractive that is.</p>
             </div>
             <canvas class="foil" data-foil="day" aria-label="Scratch off card 1"></canvas>
           </div>
@@ -1559,8 +1609,8 @@ textarea.suite-input{
           </div>
           <div class="scratch-stage">
             <div class="scratch-secret">
-              <strong>Discipline status: vanished</strong>
-              <p>Somehow every ounce of that daytime composure evaporates the exact second it's just the two of us. Zero complaints from management.</p>
+              <strong>Zero chill on Discord &amp; Snap</strong>
+              <p>All that serious daytime discipline vanishes the second we hop on a late Discord call or open Snap. Zero complaints from me.</p>
             </div>
             <canvas class="foil" data-foil="night" aria-label="Scratch off card 2"></canvas>
           </div>
@@ -1573,8 +1623,8 @@ textarea.suite-input{
           </div>
           <div class="scratch-stage">
             <div class="scratch-secret">
-              <strong>Archived under "Special Night&trade;"</strong>
-              <p>Zero witnesses, five-star reviews, zero regrets &mdash; and we are definitely still pretending to be completely innocent in public.</p>
+              <strong>The "Special Night" incident</strong>
+              <p>Still our best inside joke of 2026. Zero regrets, 10/10 memory, and we are definitely not explaining that name to anyone else.</p>
             </div>
             <canvas class="foil" data-foil="special" aria-label="Scratch off card 3"></canvas>
           </div>
@@ -1583,12 +1633,12 @@ textarea.suite-input{
 
       <div class="hazard-box">
         <div class="hazard-head">
-          <span>Restricted Guest File</span>
+          <span>Restricted File</span>
           <span>Do Not Open</span>
         </div>
-        <p class="fine" style="color:var(--ink)">Hotel security explicitly advises you <strong>not</strong> to open the classified <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> file below.</p>
+        <p class="fine" style="color:var(--ink)">You are strongly advised <strong>not</strong> to open the classified <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> file below.</p>
         <div class="actions">
-          <button type="button" class="btn crimson" id="refaieBtn">CLASSIFIED: <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> &mdash; Do Not Open</button>
+          <button type="button" class="btn crimson" id="refaieBtn">CLASSIFIED: <bdi lang="ar" dir="rtl" class="ar-inline">رفاعي</bdi> (Do Not Open)</button>
         </div>
       </div>
 
@@ -1608,7 +1658,7 @@ textarea.suite-input{
       <div>
         <p class="eyebrow">Step 03 · Honest Calibration</p>
         <h2 id="contractHeading" style="margin-top:4px">Before we renew for 2027, let's be honest.</h2>
-        <p class="fine" style="margin-top:6px">No pretending to be strictly wholesome gym buddies. Management checks the numbers.</p>
+        <p class="fine" style="margin-top:6px">No pretending we're just polite long-distance gym friends. Let's be real for five seconds.</p>
       </div>
 
       <!-- Part A: Spring-physics innocence slider -->
@@ -1619,11 +1669,11 @@ textarea.suite-input{
           <span class="slider-big" id="innocenceReadout">50%</span>
           <span class="eyebrow" id="innocenceTag">Lying with a straight face</span>
         </div>
-        <label for="innocenceRange" class="sr">Honesty scale from strictly gym buddies to zero chill</label>
+        <label for="innocenceRange" class="sr">Honesty scale from strictly polite friends to everything allowed</label>
         <input type="range" class="range-input" id="innocenceRange" min="0" max="100" value="50">
         <div class="range-ends">
-          <span>0% · Strictly Gym Buddies</span>
-          <span>100% · Zero Chill</span>
+          <span>0% · Strictly Polite Friends</span>
+          <span>100% · Everything Allowed</span>
         </div>
         <p class="warn-msg" id="innocenceMsg" aria-live="polite"></p>
         <span class="verdict-pill bad" id="innocenceBadge" hidden></span>
@@ -1699,22 +1749,22 @@ textarea.suite-input{
         </div>
         <div class="reel-grid" id="reelFrame">
           <div class="reel-col">
-            <span class="reel-lbl">Act I</span>
-            <div class="reel-window" id="reel0">Sunrise Hike</div>
+            <span class="reel-lbl">Vibe</span>
+            <div class="reel-window" id="reel0">Desert Hike</div>
           </div>
           <div class="reel-col">
             <span class="reel-lbl">The Twist</span>
-            <div class="reel-window" id="reel1">Zero Phones</div>
+            <div class="reel-window" id="reel1">Cameras On</div>
           </div>
           <div class="reel-col">
-            <span class="reel-lbl">Aftermath</span>
-            <div class="reel-window" id="reel2">Midnight Rooftop</div>
+            <span class="reel-lbl">Result</span>
+            <div class="reel-window" id="reel2">Midnight Laughs</div>
           </div>
         </div>
       </div>
 
       <div class="spin-review" id="spinReviewBox" aria-live="polite">
-        <p class="eyebrow" style="color:var(--gold-deep)">Concierge Verdict</p>
+        <p class="eyebrow" style="color:var(--gold-deep)">Host Verdict</p>
         <p id="spinReview">Pull the lever, Lily. Three spins to unlock 23:59.</p>
       </div>
 
@@ -1766,7 +1816,7 @@ textarea.suite-input{
         <div class="pressure-track" aria-hidden="true">
           <div class="pressure-fill" id="pressureBar"></div>
         </div>
-        <p class="cork-hint" id="corkHint" aria-live="polite">Pressure · 0% — Drag cork up or tap</p>
+        <p class="cork-hint" id="corkHint" aria-live="polite">Pressure · 0%. Drag cork up or tap</p>
         <button type="button" class="btn gold" id="corkFallbackBtn">Pop for 2027</button>
       </div>
     </div>
@@ -1795,20 +1845,20 @@ textarea.suite-input{
 
       <div>
         <h2 id="suiteHeading">Welcome to 2027, Lily.</h2>
-        <p class="lead" style="margin-top:6px">Your suite is unlocked. Tap the midnight mountain sky to launch a spark, break the wax seal when you're ready, and claim your 2027 room service pass.</p>
+        <p class="lead" style="margin-top:6px">Your suite is unlocked. Tap the desert night sky to launch a spark, break the wax seal when you're ready, and pick your 2027 room service pass.</p>
       </div>
 
-      <!-- 1. Interactive Midnight Mountain Sky -->
+      <!-- 1. Interactive Desert Night Sky -->
       <div class="suite-block" style="border-top:0;padding-top:0">
         <div>
           <h3>Light a 2027 spark</h3>
-          <p class="fine">Tap anywhere in the midnight sky above the peaks.</p>
+          <p class="fine">Tap anywhere in the desert night sky above the dunes.</p>
         </div>
-        <div class="sky-box" id="skyBox" role="button" tabindex="0" aria-label="Tap to launch a 2027 spark in the midnight sky">
+        <div class="sky-box" id="skyBox" role="button" tabindex="0" aria-label="Tap to launch a 2027 spark in the desert night sky">
           <canvas id="skyCanvas" aria-hidden="true"></canvas>
-          <svg class="sky-mountains" viewBox="0 0 480 72" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 72V44L62 18L118 46L186 10L256 48L322 20L396 42L448 16L480 34V72Z" fill="#0d090c" opacity="0.86"/>
-            <path d="M0 72V54L88 32L152 56L232 24L312 52L384 30L480 50V72Z" fill="#080507"/>
+          <svg class="sky-dunes" viewBox="0 0 480 74" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 74V46Q95 20 198 40T390 30Q440 26 480 38V74Z" fill="#181014" opacity="0.92"/>
+            <path d="M0 74V56Q120 34 252 52T480 46V74Z" fill="#0b070a"/>
           </svg>
           <p class="sky-hint" id="skyHint">Tap anywhere in the sky</p>
           <p class="sky-wish" id="skyWish" aria-live="polite"></p>
@@ -1816,19 +1866,39 @@ textarea.suite-input{
         <p class="sky-counter" id="skyCounter" aria-live="polite"></p>
       </div>
 
+      <!-- 1b. Soundtrack: The Playlist Tarek Made for Her -->
+      <div class="suite-block">
+        <div class="playlist-card" id="playlistCard">
+          <svg class="vinyl-disc" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+            <circle cx="34" cy="34" r="32" fill="#120c10" stroke="#c8963e" stroke-width="2"/>
+            <circle cx="34" cy="34" r="24" stroke="rgba(246,228,188,0.22)" stroke-width="1"/>
+            <circle cx="34" cy="34" r="18" stroke="rgba(246,228,188,0.22)" stroke-width="1"/>
+            <circle cx="34" cy="34" r="11" fill="#a81d34" stroke="#f2c15a" stroke-width="1.5"/>
+            <circle cx="34" cy="34" r="3" fill="#fffdf8"/>
+          </svg>
+          <div class="playlist-info">
+            <p class="eyebrow">Suite 2027 Soundtrack</p>
+            <h3 id="playlistTitle">The Playlist I Made For You</h3>
+            <p class="fine">For your gym sessions, desert hikes, and late nights when we're not on Discord yet. Still zero skips.</p>
+            <a class="playlist-pill" id="playlistLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Open your playlist &rarr;</a>
+            <span class="playlist-pill" id="playlistBadge">Made by Tarek · Vol. 2 unlocked below</span>
+          </div>
+        </div>
+      </div>
+
       <!-- 2. Wax-Sealed Heartfelt Letter -->
       <div class="suite-block">
         <button type="button" class="wax-envelope" id="waxEnvelope" aria-expanded="false" aria-controls="letterCard">
           <span class="wax-flap" aria-hidden="true"></span>
           <span class="wax-seal" aria-hidden="true">T</span>
-          <span class="wax-title">One real letter &mdash; zero jokes inside</span>
+          <span class="wax-title">One real letter. Zero jokes inside.</span>
           <span class="eyebrow">Tap to break the wax seal</span>
         </button>
 
         <article class="letter-card" id="letterCard" tabindex="-1" hidden>
           <p class="eyebrow" style="color:var(--crimson)">From <span data-from-name></span> &middot; New Year 2027</p>
           <div id="letterBody" style="display:grid;gap:12px"></div>
-          <p class="letter-sig">&mdash; <span data-from-name></span></p>
+          <p class="letter-sig"><span data-from-name></span></p>
         </article>
       </div>
 
@@ -1836,7 +1906,7 @@ textarea.suite-input{
       <div class="suite-block">
         <div>
           <h3>Your Official Guest Dossier</h3>
-          <p class="fine">Management took notes the whole time. Obviously.</p>
+          <p class="fine">Yes, this page kept track of everything you clicked.</p>
         </div>
         <dl class="dossier-dl" id="dossierList"></dl>
         <p class="verdict-row" id="dossierVerdict"></p>
@@ -1848,7 +1918,7 @@ textarea.suite-input{
           <h3>Room Service Menu</h3>
           <span class="eyebrow" id="voucherCount">0 / 3 selected</span>
         </div>
-        <p class="fine">Pick up to <strong>3 vouchers</strong> for 2027. Everything is allowed &mdash; tap a selected card again to swap it out.</p>
+        <p class="fine">Pick up to <strong>3 vouchers</strong> for 2027. Everything is allowed. Tap a selected card again if you want to swap it out.</p>
         <div class="voucher-grid" id="voucherGrid"></div>
         <p class="warn-msg" id="voucherLimitMsg" aria-live="polite"></p>
 
@@ -1872,7 +1942,7 @@ textarea.suite-input{
       <div class="suite-block" id="passBox" hidden>
         <div>
           <h3>Your 2027 Reservation Pass</h3>
-          <p class="fine">Copy this and send it straight to <span data-from-name></span> so he owes you all three.</p>
+          <p class="fine">Copy this and drop it in Discord or Snap so <span data-from-name></span> owes you all three.</p>
         </div>
         <div class="actions">
           <button type="button" class="btn" id="copyPassBtn">Copy my 2027 pass</button>
@@ -1887,7 +1957,7 @@ textarea.suite-input{
           <div>
             <p class="eyebrow">Unlocked Forever · Never Get Bored</p>
             <h3 style="margin-top:4px;color:var(--on-night)">The Midnight Deck</h3>
-            <p class="fine" style="margin-top:4px">Come back to this anytime we're texting, on a late drive, or hanging out. 36 cards across 3 moods &mdash; tap to flip, draw next, or copy straight to chat.</p>
+            <p class="fine" style="margin-top:4px">Come back to this anytime we're on a Discord call, snapping late at night, or bored. 36 cards across 3 moods: tap to flip, draw next, or copy straight to chat.</p>
           </div>
 
           <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Midnight Deck mood">
@@ -1982,11 +2052,13 @@ textarea.suite-input{
     NICKNAME: "Lily",
     FROM: "Tarek",
     YEAR: 2027,
+    PLAYLIST_TITLE: "The Playlist I Made For You",
+    PLAYLIST_URL: "",
     LETTER_PARAGRAPHS: [
       "Okay, jokes off for a second, Lily.",
-      "I love messing with you, obviously — clearly I just built a whole midnight hotel just to tease you — but going into 2027 I actually wanted you to hear this straight. Being this close to you has easily been one of my favorite parts of this year. It's rare to have someone where there's zero acting, zero awkwardness, and everything just feels effortless, fun, and real at the same time.",
-      "I also genuinely admire you. The way you push yourself, hit the gym, chase peaks, and stay locked in on building your future — it's honestly inspiring, and it makes me want to level up right alongside you. No pressure, no overcomplicating things — I just really, really like having you in my life, ليان.",
-      "Here's to bigger goals, heavier PRs, higher trails, more laughs till 3 AM, and plenty more \"Special Nights\" in 2027. Happy New Year, Lily."
+      "I love messing with you obviously. I literally built you a whole midnight website just to tease you. Going into 2027 though, I actually wanted to tell you this straight. Getting this close to you has easily been one of my favorite parts of this year. Even from a distance, between our Discord calls, the snaps, and all the late nights, it is rare to have someone where there is zero acting and zero awkwardness. Everything with you just feels easy, fun, and real.",
+      "I also really respect you. Seeing how hard you work on yourself, hitting the gym, heading out on desert hikes, and staying focused on your goals honestly inspires me and makes me want to keep pushing too. Even the playlist I made for you was just my way of putting a piece of that vibe in one place. No pressure, no overcomplicating things. I just really, really like having you in my life, ليان.",
+      "Here is to bigger goals, heavier PRs, more desert trails, more 3 AM Discord calls, and way more \"Special Nights\" in 2027. Happy New Year, Lily."
     ]
   };
   /* ========================================================= */
@@ -2090,7 +2162,7 @@ textarea.suite-input{
   /* ---------- Resilient State Store ---------- */
   var VALID_SCRATCH = ["day", "night", "special"];
   var VALID_SECRETS = ["lobby", "suite"];
-  var VALID_VOUCHERS = ["hike", "gym", "special2", "control", "truth", "refaie", "drive", "custom"];
+  var VALID_VOUCHERS = ["playlist2", "discord", "special2", "snap", "control", "truth", "refaie", "custom"];
   var VALID_QUIZ_KEYS = ["recovery", "sequel", "rule1"];
   var VALID_DECK_CATS = ["smile", "flirty", "deep"];
 
@@ -2294,18 +2366,18 @@ textarea.suite-input{
   /* ---------- ROOM 0: LOBBY BIOMETRIC CHECK-IN ---------- */
   var SCAN_ROWS = [
     { k: "Guest", v: CONFIG.NAME_AR + " \u00b7 " + CONFIG.NICKNAME, ar: true },
-    { k: "Ambition index", v: "100% (dangerously focused)" },
-    { k: "Gym & trails", v: "Elite stamina" },
-    { k: "Resistance to " + CONFIG.FROM, v: "Critical failure" },
+    { k: "Ambition", v: "100% (locked in)" },
+    { k: "Gym & desert hikes", v: "Elite stamina" },
+    { k: "Playlist status", v: "Made by " + CONFIG.FROM + " (no skips)" },
     { k: "2026 highlight", v: "\"Special Night\" [SEALED]" },
     { k: "Restricted plus-one", v: "رفاعي (UNSUPERVISED)", warn: true, ar: true },
     { k: CONFIG.YEAR + " clearance", v: "VIP APPROVED", ok: true }
   ];
   var PULL_ROASTS = [
     "Don't pull away, Lily. Commit.",
-    "You hike entire mountains and can't hold a seal for 2 seconds?",
-    "Still pulling away? Hold it like you mean it.",
-    "Okay, your thumb has commitment issues. Try again."
+    "You hike in the literal desert and can't hold a button for 2 seconds?",
+    "Still letting go? Hold it like you mean it.",
+    "Okay, your thumb has commitment issues. Try one more time."
   ];
   var CIRC = 377;
   var HOLD_MS = 2200;
@@ -2616,7 +2688,7 @@ textarea.suite-input{
     });
     var n = S.scratched.length;
     var prog = $("vaultProgress");
-    prog.textContent = n >= 3 ? "All 3 seals cleared — 2027 Renewal unlocked" : n + " of 3 seals cleared";
+    prog.textContent = n >= 3 ? "All 3 seals cleared. 2027 Renewal unlocked" : n + " of 3 seals cleared";
     prog.classList.toggle("all", n >= 3);
     $("toContractBtn").disabled = n < 3;
   }
@@ -2799,36 +2871,36 @@ textarea.suite-input{
   var CONTRACT_QS = [
     {
       id: "recovery",
-      q: "Be honest: after a brutal leg day or long hike, what's the actual recovery plan?",
+      q: "Be honest: after a heavy gym session or a desert hike, how does the night actually end?",
       opts: [
-        { id: "sleep", t: "Protein, water, and 8 hours of sleep", note: "Adorable lie. You're still texting me at 1 AM.", bpm: 92, hot: false },
-        { id: "come", t: "Stretch, shower, pretend to be tired, then come over", note: "Statistically accurate. Pulse noticeably elevated.", bpm: 122, hot: true },
-        { id: "cardio", t: "Cardio. The other kind.", note: "Ma'am, this is a five-star hotel. (Approved immediately.)", bpm: 142, hot: true }
+        { id: "sleep", t: "Protein shake, stretch, and straight to sleep by 10", note: "Cute lie. You're still joining my Discord call at 1 AM.", bpm: 92, hot: false },
+        { id: "come", t: "Shower, put on the playlist I made you, then send a snap", note: "Now that sounds accurate. Pulse just jumped.", bpm: 122, hot: true },
+        { id: "cardio", t: "Straight to a late-night snap that definitely shouldn't be saved", note: "Zero filter. Honestly, that's why I like you.", bpm: 144, hot: true }
       ]
     },
     {
       id: "sequel",
-      q: "What is the official sequel title to \"Special Night\"?",
+      q: "What are we calling the sequel to \"Special Night\" in 2027?",
       opts: [
-        { id: "s2", t: "Special Night 2: Still Zero Regrets", note: "Strong franchise potential. Greenlit.", bpm: 118, hot: true },
-        { id: "cut", t: "The Unfiltered Director's Cut", note: "Bold choice. Checking suite availability right now.", bpm: 134, hot: true },
-        { id: "noname", t: "We're not naming it, we're just doing it again", note: "Zero hesitation. Iconic behavior.", bpm: 146, hot: true }
+        { id: "s2", t: "Special Night 2: Still Zero Regrets", note: "Strong sequel energy. I'm in.", bpm: 118, hot: true },
+        { id: "cut", t: "Same energy, way worse sleep schedule", note: "Worth every tired morning after.", bpm: 134, hot: true },
+        { id: "noname", t: "We don't even name it, we just run it back", note: "No overthinking. Best answer.", bpm: 146, hot: true }
       ]
     },
     {
       id: "rule1",
-      q: "Rule #1 of our 2027 Renewal Agreement — pick the clause we're locking in:",
+      q: "Rule #1 for us in 2027. Pick the real one:",
       opts: [
-        { id: "levelup", t: "Keep leveling up, chasing goals, and hyping each other up", note: "Ambitious energy with zero boring labels. Love that.", bpm: 108, hot: false },
-        { id: "norules", t: "Everything is allowed between us — zero awkwardness, zero judgment", note: "Signed in gold ink. Permanently.", bpm: 136, hot: true },
-        { id: "both", t: "Both. Ambitious by day, absolute menace by night.", note: "The exact Lily formula. Locked in for 2027.", bpm: 148, hot: true }
+        { id: "levelup", t: "Keep pushing ourselves, hitting goals, and hyping each other up", note: "Both of us winning in 2027. Easily the best part.", bpm: 108, hot: false },
+        { id: "norules", t: "Everything stays allowed between us. Zero awkwardness, zero judgment.", note: "Locked in permanently.", bpm: 136, hot: true },
+        { id: "both", t: "Both. Focused by day, total trouble on Discord and Snap at night.", note: "The exact Lily formula. Signed and sealed.", bpm: 148, hot: true }
       ]
     }
   ];
   var CANCEL_LINES = [
-    "Nice try, Lily. Cancel is not on the menu.",
-    "You're already checked into Suite 2027.",
-    "The Cancel button went hiking and never came back."
+    "Nice try, Lily. Cancel is not an option.",
+    "You already passed the vibe check.",
+    "The Cancel button walked into the desert and didn't come back."
   ];
 
   var contractQIdx = 0;
@@ -2845,10 +2917,10 @@ textarea.suite-input{
     return "Strictly fictional";
   }
   function innocenceLiveRoast(v) {
-    if (v < 25) return "Be serious, Lily. Even the gym dumbbells know that's a lie.";
-    if (v < 50) return "Did we both just forget \"Special Night\"?";
-    if (v < 65) return "The hotel lawyers are laughing at you right now.";
-    if (v >= 95) return "Finally, someone brave enough to tell the truth.";
+    if (v < 25) return "Be serious, Lily. We both know what happens on Snap.";
+    if (v < 50) return "So we're just pretending \"Special Night\" never happened?";
+    if (v < 65) return "Try dragging it higher. Your Discord call history disagrees with you.";
+    if (v >= 95) return "Finally, some actual honesty.";
     return "";
   }
   function wobbleInnocence() {
@@ -3436,31 +3508,31 @@ textarea.suite-input{
 
   /* ---------- ROOM 3: THE MIDNIGHT JACKPOT ---------- */
   var REELS = [
-    ["Sunrise Hike", "Heavy Gym PR", "Late-Night Drive", "Coffee & Big Goals", "Special Night"],
-    ["Zero Phones", "Tarek Spots Badly", "Winner Buys Dinner", "No Rules After Dark", "Season 2"],
-    ["Midnight Rooftop", "رفاعي Cameo", "Bad Decisions", "Zero Sleep", "Stay Till Sunrise"]
+    ["3 AM Discord Call", "Heavy Gym PR", "Desert Hike", "Your Playlist", "Special Night"],
+    ["Cameras On", "Zero Sleep", "Risky Snap", "No Rules", "Season 2"],
+    ["Midnight Laughs", "رفاعي Cameo", "Bad Decisions", "Close The Distance", "Till Sunrise"]
   ];
-  var DEFAULT_REELS = ["Sunrise Hike", "Zero Phones", "Midnight Rooftop"];
+  var DEFAULT_REELS = ["Desert Hike", "Cameras On", "Midnight Laughs"];
   var DEFAULT_SPIN_REVIEW = "Pull the lever, Lily. Three spins to unlock 23:59.";
   var CURATED_SPINS = [
     {
-      vals: ["Heavy Gym PR", "Tarek Spots Badly", "Bad Decisions"],
-      review: "Spotting you without getting distracted is already an extreme sport. Two spins left to hit midnight."
+      vals: ["3 AM Discord Call", "Cameras On", "Bad Decisions"],
+      review: "We start talking about goals at 11 PM and somehow lose all discipline by 2 AM. Two spins left."
     },
     {
-      vals: ["Sunrise Hike", "Winner Buys Dinner", "رفاعي Cameo"],
-      review: "Conquer a mountain peak by noon, completely lose our minds by midnight. Balanced. One spin left."
+      vals: ["Desert Hike", "Your Playlist", "رفاعي Cameo"],
+      review: "Desert views with the playlist I made you by day, absolute chaos on Snap by night. One spin left."
     },
     {
-      vals: ["Special Night", "Season 2", "Stay Till Sunrise"],
-      review: "TRIPLE GOLD JACKPOT. Management didn't even rig this one (okay, maybe a little). Midnight door unlocked.",
+      vals: ["Special Night", "Season 2", "Till Sunrise"],
+      review: "TRIPLE GOLD JACKPOT. Okay, I definitely rigged this one a little. Midnight door unlocked.",
       jackpot: true
     }
   ];
   var EXTRA_REVIEWS = [
-    "Bonus spin logged. At this point our 2027 calendar is dangerously full.",
-    "Strong combo. Screenshot that before I claim I forgot.",
-    "Management approves this itinerary with zero hesitation."
+    "Bonus spin locked in. 2027 is already looking dangerous.",
+    "Screenshot that combo before I pretend I never saw it.",
+    "Solid roll. I'm holding you to that."
   ];
   var spinning = false;
   var jackpotIntervals = [];
@@ -3490,7 +3562,7 @@ textarea.suite-input{
   }
 
   function isJackpotTrio(vals) {
-    return Array.isArray(vals) && vals[0] === "Special Night" && vals[1] === "Season 2" && vals[2] === "Stay Till Sunrise";
+    return Array.isArray(vals) && vals[0] === "Special Night" && vals[1] === "Season 2" && vals[2] === "Till Sunrise";
   }
 
   function renderJackpot() {
@@ -3600,7 +3672,7 @@ textarea.suite-input{
     $("bottleWrap").classList.toggle("tremble", corkPressure > 20 && corkPressure < 100 && !reduce);
     $("corkHint").textContent = corkPressure >= 100
       ? "POP! Welcome to 2027"
-      : "Pressure · " + Math.round(corkPressure) + "% — Drag cork up or tap";
+      : "Pressure · " + Math.round(corkPressure) + "%. Drag cork up or tap";
   }
 
   function triggerCorkPop() {
@@ -3683,31 +3755,31 @@ textarea.suite-input{
   /* ---------- ROOM 5: SUITE 2027 UNLOCKED ---------- */
   var SKY_WISHES = [
     "New gym PRs all year",
-    "Higher peaks & sunrise summits",
+    "More desert sunsets & clear trails",
     "Special Night: Season 2",
-    "More laughs till 3 AM",
+    "3 AM Discord laughs",
     "Stay dangerously ambitious",
-    "رفاعي sends his best regards",
-    "Zero awkwardness, always",
-    "Every goal you touch turns gold",
-    "Best duo in the room",
-    "More nights where we forget the clock",
+    "رفاعي says happy new year",
+    "The playlist I made you, on repeat",
+    "Zero awkwardness, ever",
+    "Snaps we definitely don't save",
+    "Closing the distance in 2027",
     "Still my favorite trouble",
     "2027 is literally yours, Lily"
   ];
   var VOUCHERS = [
-    { id: "hike", tag: "Adventure", cls: "", t: "Sunrise Hike + Recovery Feast", d: "You pick the trail, I bring the playlist and post-hike food. Zero complaining allowed." },
-    { id: "gym", tag: "Adventure", cls: "", t: "Gym Session + Unqualified Spotter", d: "We hit a workout together. I promise 60% actual spotting and only 40% distracting you." },
-    { id: "special2", tag: "After Midnight", cls: "spicy", t: "Special Night: Season 2", d: "No phones, no rush, no acting polite. Whenever you say the word." },
-    { id: "control", tag: "After Midnight", cls: "spicy", t: "Total Control Night", d: "One full night where you call every shot. Zero vetoes, zero negotiations." },
-    { id: "truth", tag: "Real", cls: "real", t: "One Unfiltered Midnight Truth", d: "Ask me literally anything — feelings, secrets, confessions. 100% honesty, zero dodging." },
+    { id: "playlist2", tag: "Music", cls: "", t: "Playlist Vol. 2 (Custom Mix)", d: "I build you a brand new playlist for whatever vibe you want in 2027: gym, desert hikes, or late nights." },
+    { id: "discord", tag: "Late Night", cls: "", t: "All-Night Discord Call", d: "Movies, talks, laughs, cameras on, whatever you want. I am not hanging up first." },
+    { id: "special2", tag: "After Midnight", cls: "spicy", t: "Special Night: Season 2", d: "No filter, no acting polite, no rush. Whenever you say the word." },
+    { id: "snap", tag: "After Midnight", cls: "spicy", t: "One Risky Snap Request", d: "You call the shot on Snap, no backing out. Everything is allowed." },
+    { id: "control", tag: "After Midnight", cls: "spicy", t: "Total Control Night", d: "One full night where you make every single rule and I just go with it." },
+    { id: "truth", tag: "Real", cls: "real", t: "One Unfiltered Midnight Truth", d: "Ask me literally anything: feelings, secrets, confessions. 100% honest, zero dodging." },
     { id: "refaie", tag: "After Midnight", cls: "spicy", t: "The Classified رفاعي Pass", d: "Self-explanatory. Handle with care. Valid all of 2027." },
-    { id: "drive", tag: "Real", cls: "real", t: "Ambition & Late-Night Drive", d: "Coffee, open road, loud music, talking about everything we're building in 2027." },
-    { id: "custom", tag: "Wildcard", cls: "", t: "Write Your Own — Everything Allowed", d: "Name literally anything you want. No rules, no limits." }
+    { id: "custom", tag: "Wildcard", cls: "", t: "Write Your Own (Everything Allowed)", d: "Type literally anything you want. No rules, no limits." }
   ];
   var STAR_ROASTS = {
-    1: "1 star? After building you a whole midnight hotel? Blocked.",
-    2: "2 stars? Remember who paid for the suite, Lily.",
+    1: "1 star? After building you a whole New Year site? Blocked.",
+    2: "2 stars? I literally made you a playlist and this whole website, Lily.",
     3: "Three stars is deeply disrespectful to Special Night."
   };
   var DECK_LABELS = {
@@ -3717,46 +3789,46 @@ textarea.suite-input{
   };
   var DECK_CARDS = {
     smile: [
-      "Reminder: You're the rare mix of wildly ambitious and ridiculously fun to be around. Don't ever tone either down.",
+      "Reminder: you are the rare mix of wildly ambitious and ridiculously fun to talk to. Never tone either down.",
       "Somewhere right now, your future 2027 PR is already nervous about you walking into the gym.",
-      "If anyone asks who carried the best energy of 2026, management has your name highlighted in gold.",
-      "You hike like you have something to prove to the mountain — and honestly, the mountain usually loses.",
-      "Whenever a week feels heavy, remember there is literally an entire midnight hotel built just to make you laugh.",
-      "You make working on yourself look effortless, even when I know how hard you actually grind.",
-      "Top-tier laugh, dangerous ambition, zero boring conversations. Easily my favorite notification.",
-      "Hype check: name one bold 2027 goal you haven't told anyone yet — I'm already betting on you hitting it.",
-      "Even when you pretend to be strictly innocent for 5 seconds, it's still hilarious every single time.",
-      "You deserve a year full of heavy lifts, clear trails, cold mornings, and nights that stay warm.",
-      "Quick fact: every single time we hang out, the bar for everyone else quietly drops another floor.",
-      "Keep building your empire, Lily — and keep saving me a front-row seat."
+      "If anyone asks who had the best energy in 2026, your name is literally first on my list.",
+      "You head out into the desert like you have something to prove, and somehow make it look effortless.",
+      "Whenever a week feels heavy, remember I built this whole site just to make you smile and laugh.",
+      "You make working on yourself look easy, even when I know how hard you actually push.",
+      "Top-tier laugh, serious ambition, zero boring Discord calls. Easily my favorite notification.",
+      "Hype check: tell me one bold 2027 goal you haven't told anyone yet. I am already betting on you hitting it.",
+      "Put on the playlist I made for you, hit your workout, and remember I am always rooting for you.",
+      "You deserve a year full of heavy lifts, golden desert hikes, good music, and warm late nights.",
+      "Quick fact: even from a distance, talking to you beats hanging out with almost anyone in person.",
+      "Keep building your future, Lily. Just save me a front-row seat."
     ],
     flirty: [
-      "Be honest: what's the exact percentage of our next hangout that stays strictly innocent?",
-      "Dare: text Tarek right now with zero context — \"Schedule Special Night: Season 2.\"",
-      "Confession prompt: what was the very first moment you realized we definitely weren't just polite friends?",
-      "Pick one for tonight: late-night drive with loud music, or skipping straight to the after-midnight part.",
+      "Be honest: what percentage of our next late-night Discord call stays strictly innocent?",
+      "Dare: snap Tarek right now with zero context and just write: \"Schedule Special Night: Season 2.\"",
+      "Confession: what was the exact moment you realized we definitely weren't just polite friends?",
+      "Pick one for tonight: cameras-on Discord call till 3 AM, or taking things straight to Snap.",
       "Truth: how many seconds did you actually hesitate before clicking the classified رفاعي file?",
-      "Next gym session rule: whoever fails a rep first owes the other one unrestricted favor. Deal?",
-      "Rate our chemistry out of 10 — and remember the slider already caught you lying earlier.",
-      "Dare: send me the one thing you'd never put in a normal text if we weren't this close.",
-      "Scenario: we're stuck in a cabin at the top of a hike with zero signal. What happens in hour one?",
-      "Truth: what's one thing I do that makes you fold faster than you'd ever admit out loud?",
-      "Send me a 1-word hint about what you want from your next Total Control Night.",
+      "Next gym PR bet: if you hit your target, I owe you any Snap request you pick. Deal?",
+      "Rate our chemistry out of 10. Remember the slider already caught you trying to lie earlier.",
+      "Dare: send me the one Snap you would never send if we weren't this close.",
+      "Scenario: we finally close the distance for one weekend with zero plans. What happens in hour one?",
+      "Truth: what is one thing I say on call that makes you fold faster than you'd ever admit?",
+      "Send me a 1-word hint on Snap about what you want from your Total Control Night.",
       "Official poll: should رفاعي get a VIP loyalty card for 2027? Reply Yes or Definitely."
     ],
     deep: [
-      "What's the single biggest version of yourself you're trying to step into by the end of 2027?",
-      "When you're out on a trail or mid-workout, what thought keeps pushing you when you're tired?",
-      "What's something about yourself this year that you're quietly really proud of?",
-      "What makes you feel most completely yourself around another person — zero performance, zero mask?",
-      "If 2027 handed you one guaranteed win with zero fear of failing, what would you go after first?",
-      "What's one habit or mindset from 2026 you're leaving behind at 23:59 tonight?",
-      "Tell me a real memory from this year that still replays in your head when you're driving alone.",
-      "What's a compliment people rarely give you that actually hits closest to who you really are?",
-      "When life gets loud and ambitious, what actually helps your mind slow down and breathe?",
-      "What's one place in the world you want to hike or wake up in before 2027 ends?",
-      "Be real: what's your favorite thing about how effortless things feel between the two of us?",
-      "One honest midnight wish for 2027 — no jokes, no playing cool. Say it straight."
+      "What is the biggest version of yourself you want to step into by the end of 2027?",
+      "When you are out on a desert hike or mid-workout, what thought keeps pushing you when you get tired?",
+      "What is something about yourself from this year that you are quietly really proud of?",
+      "What makes you feel completely yourself around someone, with zero acting and zero guard up?",
+      "If 2027 gave you one guaranteed win with zero fear of failing, what would you go after first?",
+      "What is one habit or mindset from 2026 you are leaving behind tonight?",
+      "Which song on the playlist I made for you hits differently when you listen to it alone at night?",
+      "What is a compliment people rarely give you that actually feels closest to who you are?",
+      "When life gets loud and ambitious, what actually helps your head slow down and breathe?",
+      "What is one place in the world you want to visit or hike before 2027 ends?",
+      "Be real: what is your favorite thing about how easy things feel between us even from a distance?",
+      "One honest midnight wish for 2027. No jokes, no playing cool. Say it straight."
     ]
   };
 
@@ -3874,11 +3946,11 @@ textarea.suite-input{
     }
   }
   function skyMilestone(n) {
-    if (n >= 50) return "50+ sparks — the whole mountain range is lit up.";
-    if (n >= 35) return "35 sparks. Officially a private festival.";
-    if (n >= 20) return "20 sparks. Okay, you're hooked.";
+    if (n >= 50) return "50+ sparks. The whole desert sky is lit up.";
+    if (n >= 35) return "35 sparks. Basically a private show now.";
+    if (n >= 20) return "20 sparks. Okay, you're having fun.";
     if (n >= 10) return "10 sparks launched into 2027.";
-    if (n >= 5) return "5 sparks — warming up nicely.";
+    if (n >= 5) return "5 sparks. Good start.";
     return "Spark sent into 2027.";
   }
   function triggerSkySpark(x, y) {
@@ -3961,12 +4033,12 @@ textarea.suite-input{
       ["Biometric scan", S.pullAways ? "Pulled away " + S.pullAways + (S.pullAways === 1 ? " time" : " times") + " before committing" : "Zero pull-aways. Locked in."],
       ["2026 Vault seals", S.scratched.length + " of 3 scratched"],
       ["Classified رفاعي file", S.refaieClicked
-        ? "Opened in " + Number(S.refaieTimeSec || 0).toFixed(1) + "s" + (S.refaieExcuseTried ? " (claimed accident — denied)" : " (owned it)")
+        ? "Opened in " + Number(S.refaieTimeSec || 0).toFixed(1) + "s" + (S.refaieExcuseTried ? " (claimed accident, denied)" : " (owned it)")
         : "Miraculously resisted"],
       ["Innocence check", S.innocenceAttempts
-        ? "Rejected — auto-corrected to " + (S.finalInnocence || 96) + "%"
+        ? "Rejected, auto-corrected to " + (S.finalInnocence || 96) + "%"
         : (S.finalInnocence != null ? S.finalInnocence + "% (honest)" : "96%")],
-      ["Cancel attempts", S.cancelDodges ? S.cancelDodges + " dodges before button went hiking" : "Never tried to cancel"],
+      ["Cancel attempts", S.cancelDodges ? S.cancelDodges + " dodges before it walked into the desert" : "Never tried to cancel"],
       ["Jackpot spins", S.spins + (S.jackpotHit ? " (Triple Gold Hit)" : "")],
       ["2027 sky sparks", String(S.sparksLaunched || 0)]
     ];
@@ -4019,7 +4091,7 @@ textarea.suite-input{
           $("voucherLimitMsg").textContent = "";
           SFX.play("click");
         } else if (S.vouchers.length >= 3) {
-          $("voucherLimitMsg").textContent = "Max 3 vouchers, greedy — tap any selected card to swap it out.";
+          $("voucherLimitMsg").textContent = "Max 3 vouchers, greedy. Tap any selected card to swap it out.";
           SFX.play("alarm");
           return;
         } else {
@@ -4085,7 +4157,7 @@ textarea.suite-input{
 
   function buildPassReceipt() {
     var lines = [
-      "Hôtel Minuit — Suite 2027 Reservation Pass",
+      "Hôtel Minuit · Suite 2027 Reservation Pass",
       "Guest: " + CONFIG.NAME_AR + " (" + CONFIG.NAME_EN + " / " + CONFIG.NICKNAME + ")",
       "Vouchers claimed (" + S.vouchers.length + "/3):"
     ];
@@ -4093,7 +4165,7 @@ textarea.suite-input{
       var v = voucherById(id);
       if (!v) return;
       if (id === "custom" && S.customVoucherText.trim()) {
-        lines.push((i + 1) + ". " + v.t + " — \"" + S.customVoucherText.trim() + "\"");
+        lines.push((i + 1) + ". " + v.t + ": \"" + S.customVoucherText.trim() + "\"");
       } else {
         lines.push((i + 1) + ". " + v.t);
       }
@@ -4267,6 +4339,15 @@ textarea.suite-input{
 
   onEnter.suite = function () {
     document.querySelectorAll("[data-from-name]").forEach(function (el) { el.textContent = CONFIG.FROM; });
+    $("playlistTitle").textContent = CONFIG.PLAYLIST_TITLE || "The Playlist I Made For You";
+    if (CONFIG.PLAYLIST_URL && /^https?:\/\//i.test(CONFIG.PLAYLIST_URL)) {
+      $("playlistLink").href = CONFIG.PLAYLIST_URL;
+      $("playlistLink").hidden = false;
+      $("playlistBadge").hidden = true;
+    } else {
+      $("playlistLink").hidden = true;
+      $("playlistBadge").hidden = false;
+    }
     $("suiteSecret").hidden = S.secretsFound.indexOf("suite") === -1;
     $("skyHint").hidden = (S.sparksLaunched || 0) > 0;
     $("skyCounter").textContent = S.sparksLaunched

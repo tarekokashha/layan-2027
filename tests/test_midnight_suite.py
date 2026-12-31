@@ -311,7 +311,7 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             reels_txt = page.locator("#reelFrame").inner_text()
             self.assertIn("Special Night", reels_txt)
             self.assertIn("Season 2", reels_txt)
-            self.assertIn("Stay Till Sunrise", reels_txt)
+            self.assertIn("Till Sunrise", reels_txt)
             self.assertTrue(page.locator("#toMidnightBtn").is_visible())
 
             # 3. Enter Midnight Countdown (23:59:59)
@@ -378,35 +378,42 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             self.assertTrue(len(page.locator("#skyWish").inner_text().strip()) > 0)
             self.assertIn("5", page.locator("#skyCounter").inner_text())
 
-            # 3. Wax-sealed letter unfolds with all CONFIG.LETTER_PARAGRAPHS and Tarek signature
+            # 3. Playlist tribute card is visible
+            self.assertTrue(page.locator("#playlistCard").is_visible())
+            self.assertIn("playlist", page.locator("#playlistCard").inner_text().lower())
+
+            # 4. Wax-sealed letter unfolds with all CONFIG.LETTER_PARAGRAPHS and Tarek signature
             page.locator("#waxEnvelope").click()
             self.assertTrue(page.locator("#letterCard").is_visible())
             letter_txt = page.locator("#letterCard").inner_text()
             self.assertIn("Okay, jokes off for a second, Lily.", letter_txt)
+            self.assertIn("Discord", letter_txt)
+            self.assertIn("desert", letter_txt.lower())
+            self.assertIn("playlist", letter_txt.lower())
             self.assertIn("ليان", letter_txt)
             self.assertIn("Tarek", letter_txt)
 
-            # 4. Guest Dossier reflects real recorded stats
+            # 5. Guest Dossier reflects real recorded stats
             dossier_txt = page.locator("#dossierList").inner_text()
             self.assertIn("3.2", dossier_txt)
             self.assertIn("96%", dossier_txt)
             self.assertTrue(len(page.locator("#dossierVerdict").inner_text().strip()) > 0)
 
-            # 5. Vouchers: 8 options, max 3 selectable, 4th blocked cleanly, custom reveals textarea
+            # 6. Vouchers: 8 options, max 3 selectable, 4th blocked cleanly, custom reveals textarea
             self.assertEqual(page.locator("#voucherGrid [data-voucher-id]").count(), 8)
-            page.locator("[data-voucher-id='hike']").click()
+            page.locator("[data-voucher-id='playlist2']").click()
             page.locator("[data-voucher-id='special2']").click()
             page.locator("[data-voucher-id='custom']").click()
             self.assertIn("3 / 3", page.locator("#voucherCount").inner_text())
             self.assertTrue(page.locator("#customVoucherInput").is_visible())
-            page.locator("#customVoucherInput").fill("Midnight shawarma after hiking")
+            page.locator("#customVoucherInput").fill("3 AM Discord movie marathon")
 
             # Attempt 4th voucher -> capped at 3 (Review Focus #4)
             page.locator("[data-voucher-id='refaie']").click()
             self.assertEqual(len(page.evaluate("window.__SUITE__.state().vouchers")), 3)
             self.assertNotIn("refaie", page.evaluate("window.__SUITE__.state().vouchers"))
 
-            # 6. Rigged 5-star host rating: stars 1-3 rejected, star 4 rounds to 5
+            # 7. Rigged 5-star host rating: stars 1-3 rejected, star 4 rounds to 5
             for star in (1, 2, 3):
                 page.locator(f"#starGroup button[data-star='{star}']").click()
             self.assertEqual(page.evaluate("window.__SUITE__.state().ratingAttempts"), 3)
@@ -415,7 +422,7 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             self.assertEqual(page.evaluate("window.__SUITE__.state().rating"), 5)
             self.assertTrue(page.locator("#passBox").is_visible())
 
-            # 7. Clipboard rejection gracefully opens fallback textarea (Review Focus #5)
+            # 8. Clipboard rejection gracefully opens fallback textarea (Review Focus #5)
             page.evaluate(
                 "Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) }, configurable: true });"
             )
@@ -423,11 +430,12 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             page.wait_for_timeout(120)
             self.assertTrue(page.locator("#passFallback").is_visible())
             receipt = page.locator("#passFallback").input_value()
-            self.assertIn("Sunrise Hike", receipt)
+            self.assertIn("Playlist Vol. 2", receipt)
             self.assertIn("Special Night", receipt)
-            self.assertIn("Midnight shawarma after hiking", receipt)
+            self.assertIn("3 AM Discord movie marathon", receipt)
+            self.assertNotIn("\u2014", receipt)
 
-            # 8. Midnight Deck: 3 tabs, 12 distinct cards per category, 3D flip & copy fallback
+            # 9. Midnight Deck: 3 tabs, 12 distinct cards per category, 3D flip & copy fallback
             for cat in ("smile", "flirty", "deep"):
                 page.locator(f"#deckTabs button[data-deck='{cat}']").click()
                 seen = set()
@@ -435,6 +443,7 @@ class TestMidnightSuite(MidnightSuiteTestBase):
                     page.locator("#deckCard").click()
                     txt = page.locator("#deckBackText").inner_text().strip()
                     self.assertTrue(len(txt) > 0)
+                    self.assertNotIn("\u2014", txt)
                     seen.add(txt)
                     page.locator("#nextCardBtn").click()
                 self.assertEqual(len(seen), 12, f"Category {cat} did not yield 12 unique cards")
@@ -444,7 +453,7 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             page.wait_for_timeout(120)
             self.assertTrue(page.locator("#cardCopyFallback").is_visible())
 
-            # 9. Reload preserves Suite state & Desktop viewport has zero overflow
+            # 10. Reload preserves Suite state & Desktop viewport has zero overflow
             page.reload(wait_until="domcontentloaded")
             self.assertTrue(page.locator("#s-suite").is_visible())
             self.assertEqual(len(page.evaluate("window.__SUITE__.state().vouchers")), 3)
@@ -454,7 +463,7 @@ class TestMidnightSuite(MidnightSuiteTestBase):
                 page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
             )
 
-            # 10. Replay resets cleanly back to Lobby
+            # 11. Replay resets cleanly back to Lobby
             page.locator("#replayBtn").click()
             self.assertTrue(page.locator("#s-lobby").is_visible())
             self.assertEqual(page.evaluate("window.__SUITE__.state().vouchers"), [])
@@ -535,7 +544,7 @@ class TestMidnightSuite(MidnightSuiteTestBase):
                     page.locator("#reel1").inner_text().strip(),
                     page.locator("#reel2").inner_text().strip(),
                 ]
-                if trio != ["Special Night", "Season 2", "Stay Till Sunrise"]:
+                if trio != ["Special Night", "Season 2", "Till Sunrise"]:
                     saw_non_jackpot = True
                     break
             self.assertTrue(saw_non_jackpot, "Bonus spins always overwrote back to Jackpot trio")
@@ -568,12 +577,12 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             page.evaluate(
                 "Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) }, configurable: true });"
             )
-            page.locator("[data-voucher-id='hike']").click()
+            page.locator("[data-voucher-id='playlist2']").click()
             page.locator("#starGroup button[data-star='5']").click()
             page.locator("#copyPassBtn").click()
             page.wait_for_timeout(100)
             self.assertTrue(page.locator("#passFallback").is_visible())
-            page.locator("[data-voucher-id='gym']").click()
+            page.locator("[data-voucher-id='discord']").click()
             self.assertTrue(page.locator("#passFallback").is_hidden())
 
             # #13 Important: Midnight Deck card height >= 220px & front has rotateY(0deg)
@@ -603,6 +612,24 @@ class TestMidnightSuite(MidnightSuiteTestBase):
             self.assertEqual(errors, [])
         finally:
             ctx.close()
+
+    def test_copy_hygiene_no_em_dashes_or_removed_lines(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("\u2014", html, "Found em dash character in index.html")
+        self.assertNotIn("&mdash;", html, "Found &mdash; HTML entity in index.html")
+        lower = html.lower()
+        for banned in [
+            "entire mountains",
+            "hotel lawyers",
+            "gym dumbbells",
+            "five-star hotel",
+            "mountain range",
+            "chasing summits",
+            "chase peaks",
+        ]:
+            self.assertNotIn(banned, lower, f"Removed phrase still present: {banned}")
+        for required in ["desert", "discord", "snap", "playlist"]:
+            self.assertIn(required, lower, f"Expected personal detail missing: {required}")
 
 
 if __name__ == "__main__":
